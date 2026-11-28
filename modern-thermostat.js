@@ -246,7 +246,7 @@ function t(t,e,i,a){var r,o=arguments.length,s=o<3?e:null===a?a=Object.getOwnPro
 
     color: var(--primary-text-color);
     font-size: 14px;
-    font-weight: 650;
+    font-weight: 400;
     line-height: 1.25;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -632,7 +632,7 @@ function t(t,e,i,a){var r,o=arguments.length,s=o<3?e:null===a?a=Object.getOwnPro
   }
   .mt-stat ha-icon { --mdc-icon-size: 14px; opacity: 0.75; }
   .mt-stat.heating-demand ha-icon { color:var(--mt-heat,#ff6b35); opacity:1; }
-  .mt-stat-val { font-variant-numeric: tabular-nums; color: var(--secondary-text-color); font-weight: 600; }
+  .mt-stat-val { font-variant-numeric: tabular-nums; color: var(--secondary-text-color); font-weight: 400; }
 
   /* ── Graph wrapper – seamless unified card ────────────── */
   /*
@@ -1282,7 +1282,7 @@ function t(t,e,i,a){var r,o=arguments.length,s=o<3?e:null===a?a=Object.getOwnPro
   .mt-chart-extreme span { color:var(--primary-text-color); font-size:14px; font-weight:600; }
   .mt-chart-extreme strong,.mt-chart-extreme time { color:var(--secondary-text-color); font-size:14px; font-weight:500; font-style:normal; font-variant-numeric:tabular-nums; }
   .mt-chart-extreme time { font-size:14px; } .mt-chart-extreme-max { align-items:flex-end; text-align:right; }
-  .mt-graph-inner { position:relative; width:100%; } .mt-chart-tooltip { position:absolute; z-index:5; transform:translate(-50%,-100%); box-sizing:border-box; max-width:calc(100% - 16px); max-height:calc(100% - 16px); overflow:auto; padding:6px 9px; border:1px solid var(--divider-color,rgba(127,127,127,.3)); border-radius:8px; background:var(--card-background-color,var(--ha-card-background,#fff)); color:var(--primary-text-color,#222); box-shadow:0 4px 16px rgba(0,0,0,.24); font:11px Roboto,sans-serif; line-height:1.45; white-space:pre-line; pointer-events:none; }
+  .mt-graph-inner { position:relative; width:100%; } .mt-chart-tooltip { position:absolute; z-index:5; transform:translate(-50%,-100%); box-sizing:border-box; width:max-content; min-width:min(25ch,calc(100% - 16px)); font-variant-numeric:tabular-nums; max-width:calc(100% - 16px); max-height:calc(100% - 16px); overflow:auto; padding:6px 9px; border:1px solid var(--divider-color,rgba(127,127,127,.3)); border-radius:8px; background:var(--card-background-color,var(--ha-card-background,#fff)); color:var(--primary-text-color,#222); box-shadow:0 4px 16px rgba(0,0,0,.24); font:11px Roboto,sans-serif; line-height:1.45; white-space:pre-line; pointer-events:none; }
   .mt-chart-empty { min-height:150px; display:flex; align-items:center; justify-content:center; color:var(--secondary-text-color); font-size:12px; }  /* ══════════════════════════════════════════════════════════════════
      AUTOMATIK / HAND-STEUERUNG (v1.9.5)
      ══════════════════════════════════════════════════════════════════ */
@@ -1469,7 +1469,7 @@ function t(t,e,i,a){var r,o=arguments.length,s=o<3?e:null===a?a=Object.getOwnPro
     gap: 4px;
     color: var(--secondary-text-color);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 400;
     white-space: nowrap;
     min-height: 28px;
     padding: 5px 10px;
@@ -1539,7 +1539,6 @@ function t(t,e,i,a){var r,o=arguments.length,s=o<3?e:null===a?a=Object.getOwnPro
   .mt-unified-card.compact .mt-compact-humidity {
     align-self: flex-start;
     color: var(--primary-text-color);
-    font-weight: 650;
   }
   @container (max-width: 300px) {
     .mt-temperature-area { min-height: 82px; }
@@ -1691,9 +1690,9 @@ class At{
     return raw;
   }
 }
-const kt=["critical","error","warning","info","normal"];function St(t){return kt.indexOf(t)}const Ct=new Set(["calibration","calibrating","kalibrierung","kalibrierfahrt","calibration_drive","reference_drive","referenzfahrt","valve_calibration","motor_calibration"]),Et=new Set(["valve_error","valve_blocked","valve_position_error","position_mismatch","motor_error","motor_blocked","ventilfehler","ventil_blockiert"]),Tt=new Set(["fault","error","failure","stoerung","fehler","sabotage","tamper","alarm"]),Mt=new Set(["unavailable","unknown","timeout","offline","not_reachable","communication_error"]),Pt=new Set(["update","updating","firmware_update","ota"]);const zt={off:"mdi:power",heat:"mdi:fire",cool:"mdi:snowflake",auto:"mdi:thermostat-auto",heat_cool:"mdi:autorenew",fan_only:"mdi:fan",dry:"mdi:water-off"};function Ot(t,e=1){return null==t?"—":t.toFixed(e)}function Nt(t,e,i){return Math.min(Math.max(t,e),i)}function Ht(t,e){return Math.round(t/e)*e}function jt(t){return t.startsWith("mdi:")?t:`mdi:${t}`}function Ut(t){const e=parseFloat(t);return isNaN(e)?null:e}const Dt="2.6.1";console.info(`%c MODERN-THERMOSTAT %c v${Dt} `,"background:#ff6b35;color:#fff;font-weight:700;border-radius:4px 0 0 4px;padding:2px 6px;","background:#1c2128;color:#ff6b35;font-weight:600;border-radius:0 4px 4px 0;padding:2px 6px;"),window.customCards=window.customCards??[],window.customCards.push({type:"modern-thermostat",name:"Modern Thermostat",description:"Modern TRV thermostat card with alert system and optional temperature graph.",preview:!0});let Lt=class extends nt{constructor(){var t;super(...arguments),this._localizer=new At(t,()=>this.requestUpdate()),this._activePanel="none",this._graphVisible=!1,this._windowTimer=void 0,this._windowLastOpen=null,this._windowTrackedSource=void 0,this._windowAutomationEnabled=false,this._windowRestoreMode=void 0,this._windowForcedMode=void 0,this._boostTimer=void 0,this._boostRemainingSeconds=null,this._lastSupportedTargetByEntity=new Map()}_delaySeconds(config,secondsKey,legacyMinutesKey,defaultSeconds){const seconds=config?.[secondsKey];if(seconds!==undefined&&seconds!==null&&Number.isFinite(Number(seconds)))return Math.min(3600,Math.max(0,Number(seconds)));const legacy=config?.[legacyMinutesKey];if(legacy!==undefined&&legacy!==null&&Number.isFinite(Number(legacy)))return Math.min(3600,Math.max(0,Number(legacy)*60));return defaultSeconds}setConfig(t){if(this._config?.entity!==t.entity){
- this._optimisticTarget=this._optimisticLow=this._optimisticHigh=this._restoreDisplayTarget=undefined;
-}try{!function(t){if(!t.entity)throw new Error("[modern-thermostat] Missing required field: entity");if(!t.entity.startsWith("climate."))throw new Error(`[modern-thermostat] Entity must be a climate entity, got: ${t.entity}`)}(t)}catch(ft){return void(this._error=ft.message)}this._config={show_hvac_modes:!0,show_current_temperature:!0,show_battery_warning:!0,show_battery_info:!0,show_valve_position:!0,show_status:!0,show_graph:!1,compact:!1,step:.5,decimals:1,hours_to_show:24,graph_line_width:2,battery_warning_level:25,humidity_warning_level:70,show_version:!1,show_debug_info:!1,show_battery:!1,show_graph_button:!1,show_temperature_limits:!0,manual_on_temperature_change:!1,show_heating_demand:!1,...t,show_header:!0,show_status:!0,show_window_status:!0,window_auto_off:!1,window_open_delay:1,window_close_delay:1,window_open_delay_seconds:this._delaySeconds(t,"window_open_delay_seconds","window_open_delay",60),window_close_delay_seconds:this._delaySeconds(t,"window_close_delay_seconds","window_close_delay",180),show_humidity:!0,show_target_humidity:!1,show_preset:!1,show_fan_mode:!1,show_swing_mode:!1,show_control_mode:!1},this._activePanel="none",this._graphVisible=!1,this._error=void 0}getCardSize(){if(!this._config)return 3;let t=this._config.compact?2:3;return this._graphVisible&&!this._config.compact&&(t+=2),t}static async getConfigElement(){return await Promise.resolve().then(function(){return Vt}),document.createElement("modern-thermostat-editor")}static getStubConfig(hass, entities, entitiesFallback) {
+const kt=["critical","error","warning","info","normal"];function St(t){return kt.indexOf(t)}const Ct=new Set(["calibration","calibrating","kalibrierung","kalibrierfahrt","calibration_drive","reference_drive","referenzfahrt","valve_calibration","motor_calibration"]),Et=new Set(["valve_error","valve_blocked","valve_position_error","position_mismatch","motor_error","motor_blocked","ventilfehler","ventil_blockiert"]),Tt=new Set(["fault","error","failure","stoerung","fehler","sabotage","tamper","alarm"]),Mt=new Set(["unavailable","unknown","timeout","offline","not_reachable","communication_error"]),Pt=new Set(["update","updating","firmware_update","ota"]);const zt={off:"mdi:power",heat:"mdi:fire",cool:"mdi:snowflake",auto:"mdi:thermostat-auto",heat_cool:"mdi:autorenew",fan_only:"mdi:fan",dry:"mdi:water-off"};function Ot(t,e=1){return null==t?"—":t.toFixed(e)}function Nt(t,e,i){return Math.min(Math.max(t,e),i)}function Ht(t,e){return Math.round(t/e)*e}function jt(t){return t.startsWith("mdi:")?t:`mdi:${t}`}function Ut(t){const e=parseFloat(t);return isNaN(e)?null:e}const Dt="2.6.2";console.info(`%c MODERN-THERMOSTAT %c v${Dt} `,"background:#ff6b35;color:#fff;font-weight:700;border-radius:4px 0 0 4px;padding:2px 6px;","background:#1c2128;color:#ff6b35;font-weight:600;border-radius:0 4px 4px 0;padding:2px 6px;"),window.customCards=window.customCards??[],window.customCards.push({type:"modern-thermostat",name:"Modern Thermostat",description:"Modern TRV thermostat card with alert system and optional temperature graph.",preview:!0});let Lt=class extends nt{constructor(){var t;super(...arguments),this._localizer=new At(t,()=>this.requestUpdate()),this._activePanel="none",this._graphVisible=!1,this._windowTimer=void 0,this._windowLastOpen=null,this._windowTrackedSource=void 0,this._windowAutomationEnabled=false,this._boostTimer=void 0,this._boostRemainingSeconds=null}_delaySeconds(config,secondsKey,legacyMinutesKey,defaultSeconds){const seconds=config?.[secondsKey];if(seconds!==undefined&&seconds!==null&&Number.isFinite(Number(seconds)))return Math.min(3600,Math.max(0,Number(seconds)));const legacy=config?.[legacyMinutesKey];if(legacy!==undefined&&legacy!==null&&Number.isFinite(Number(legacy)))return Math.min(3600,Math.max(0,Number(legacy)*60));return defaultSeconds}setConfig(t){if(this._config?.entity!==t.entity){
+ this._optimisticTarget=this._optimisticLow=this._optimisticHigh=undefined;
+}try{!function(t){if(!t.entity)throw new Error("[modern-thermostat] Missing required field: entity");if(!t.entity.startsWith("climate."))throw new Error(`[modern-thermostat] Entity must be a climate entity, got: ${t.entity}`)}(t)}catch(ft){return void(this._error=ft.message)}this._config={show_hvac_modes:!0,show_current_temperature:!0,show_battery_warning:!0,show_battery_info:!0,show_valve_position:!0,show_status:!0,show_graph:!1,compact:!1,step:.5,decimals:1,hours_to_show:24,graph_line_width:2,battery_warning_level:25,humidity_warning_level:70,show_version:!1,show_debug_info:!1,show_battery:!1,show_graph_button:!1,show_temperature_limits:!0,manual_on_temperature_change:!1,show_heating_demand:!1,...t,show_header:!0,show_status:!0,show_window_status:!0,window_auto_off:t.window_auto_off===true,window_open_delay:1,window_close_delay:1,window_open_delay_seconds:this._delaySeconds(t,"window_open_delay_seconds","window_open_delay",60),window_close_delay_seconds:this._delaySeconds(t,"window_close_delay_seconds","window_close_delay",180),show_humidity:!0,show_target_humidity:!1,show_preset:!1,show_fan_mode:!1,show_swing_mode:!1,show_control_mode:!1},this._activePanel="none",this._graphVisible=!1,this._error=void 0}getCardSize(){if(!this._config)return 3;let t=this._config.compact?2:3;return this._graphVisible&&!this._config.compact&&(t+=2),t}static async getConfigElement(){return await Promise.resolve().then(function(){return Vt}),document.createElement("modern-thermostat-editor")}static getStubConfig(hass, entities, entitiesFallback) {
   const allEntities = [
     ...(entities ?? []),
     ...(entitiesFallback ?? [])
@@ -2175,46 +2174,10 @@ _getWindowOpenState(){
  for(const candidate of [attrs.window_entity,attrs.window_contact_entity,attrs.window_sensor]){if(typeof candidate!=="string")continue;const referenced=states[candidate];if(!referenced)continue;const state=this._windowOpenValue(referenced.state);if(state!==null)return state;}
  return null;
  }
- _windowRestoreKey(){const id=this._config?.entity;return id?`modern-thermostat:window-restore:${id}`:null;}
-_getSavedWindowMode(){const key=this._windowRestoreKey();try{return key?window.localStorage.getItem(key)??this._windowRestoreMode??null:this._windowRestoreMode??null;}catch{return this._windowRestoreMode??null;}}
-_saveWindowMode(mode){this._windowRestoreMode=mode;const key=this._windowRestoreKey();try{if(key)window.localStorage.setItem(key,mode);}catch{}}
-_clearSavedWindowMode(){this._windowRestoreMode=void 0;const key=this._windowRestoreKey();try{if(key)window.localStorage.removeItem(key);}catch{}}
-_setpointStorageKey(entityId){return entityId?"modern-thermostat:setpoint:"+entityId:null;}
-_getSavedSetpoint(entityId){
- if(!entityId)return null;
- this._savedSetpointByEntity??=new Map();
- if(this._savedSetpointByEntity.has(entityId))return this._savedSetpointByEntity.get(entityId);
- let saved=null;
- try{
-  const raw=window.localStorage.getItem(this._setpointStorageKey(entityId));
-  if(raw){const parsed=JSON.parse(raw),temperature=parsed?.temperature===undefined||parsed?.temperature===null?NaN:Number(parsed.temperature);if(Number.isFinite(temperature))saved={temperature,pendingRestore:parsed.pendingRestore===true,awaitingOff:parsed.awaitingOff===true};}
- }catch{}
- this._savedSetpointByEntity.set(entityId,saved);
- return saved;
-}
-_saveSetpoint(entityId,temperature,pendingRestore=false,awaitingOff=false){
- if(!entityId||temperature===undefined||temperature===null||temperature==="")return null;
- const value=Number(temperature);
- if(!Number.isFinite(value))return null;
- const saved={temperature:value,pendingRestore:pendingRestore===true,awaitingOff:awaitingOff===true};
- this._savedSetpointByEntity??=new Map();
- this._savedSetpointByEntity.set(entityId,saved);
- try{window.localStorage.setItem(this._setpointStorageKey(entityId),JSON.stringify(saved));}catch{}
- return saved;
-}
-_markSetpointGap(){
- this._observedSetpointEntity=undefined;
- this._setpointRestoreAttempts?.clear();
-}
-_trackSetpointConnection(){
- const connection=this.hass?.connection;
- if(connection===this._setpointConnection)return;
- this._setpointConnection?.removeEventListener?.("disconnected",this._onSetpointDisconnect);
- this._onSetpointDisconnect??=()=>this._markSetpointGap();
- this._setpointConnection=connection;
- connection?.addEventListener?.("disconnected",this._onSetpointDisconnect);
- this._markSetpointGap();
-}
+ _windowRestoreKey(){return JSON.stringify(["modern-thermostat:window-mode",this._config.entity,this._config.window_entity??null]);}
+_getSavedWindowMode(){const key=this._windowRestoreKey();try{return window.localStorage.getItem(key);}catch{return this._windowModes?.get(key);}}
+_saveWindowMode(mode){const key=this._windowRestoreKey();this._windowModes??=new Map();this._windowModes.set(key,mode);try{window.localStorage.setItem(key,mode);}catch{}}
+_clearSavedWindowMode(){const key=this._windowRestoreKey();this._windowModes?.delete(key);try{window.localStorage.removeItem(key);}catch{}}
 _setpointConfirmed(desired,reported){
  if(!Number.isFinite(desired)||this.hass?.connection?.connected===false)return false;
  if(typeof reported!=="number" && !(typeof reported==="string" && reported.trim()))return false;
@@ -2227,78 +2190,37 @@ _setpointReading(entity){
  const valid=Number.isFinite(min)&&Number.isFinite(max)&&min<max&&Number.isFinite(current)&&current>=min&&current<=max;
  return {min,current,valid,max};
 }
-_observeSetpoint(id,entity){
- const saved=this._getSavedSetpoint(id);
- const {current,min,max,valid}=this._setpointReading(entity);
- if(!valid || !this._isUsableState(entity.state) || this.hass?.connection?.connected===false){
-  this._markSetpointGap();
-  return null;
- }
- const recovered=this._observedSetpointEntity!==id;
- const off=entity.state==="off";
- const features=Number(entity.attributes.supported_features??0);
- const supportsOff=entity.attributes.hvac_modes?.includes("off") || (features&128)!==0;
- const floor=current<=min+.01;
- // Preserve the original number until the device reports a usable range again.
- if(saved && (saved.temperature<min || saved.temperature>max) && (saved.pendingRestore || recovered || off || floor)){
-  this._observedSetpointEntity=undefined;
-  return current;
- }
- this._observedSetpointEntity=id;
- if(saved && floor && saved.temperature>current+.01 && (off || recovered || saved.pendingRestore || !supportsOff)){
-  this._saveSetpoint(id,saved.temperature,true);
-  return saved.temperature;
- }
- if(saved?.awaitingOff && !off && !recovered && Math.abs(current-saved.temperature)<=.01)return current;
- this._lastSupportedTargetByEntity??=new Map();
- this._lastSupportedTargetByEntity.set(id,current);
- this._saveSetpoint(id,current,off);
- return current;
-}
-_restoreSavedSetpointIfNeeded(){
- const id=this._config?.entity,entity=this.hass?.states?.[id],saved=this._getSavedSetpoint(id);
- if(!id||!entity||!saved?.pendingRestore||["off","unknown","unavailable"].includes(entity.state))return;
- // An off command may have been accepted even if the card has not received
- // the state change yet. Wait until render observes off (or the target drops).
- if(saved.awaitingOff)return;
- const {valid,min,max,current}=this._setpointReading(entity);
- const target=saved.temperature;
- if(!this.isConnected || this._optimisticTarget!==undefined || this.hass?.connection?.connected===false || !valid || target<min || target>max)return;
- if(Number.isFinite(current)&&Math.abs(current-target)<=.01){
-  this._lastSupportedTargetByEntity??=new Map();this._lastSupportedTargetByEntity.set(id,target);this._saveSetpoint(id,target,false);this._setpointRestoreAttempts?.delete(id+"|"+target);return;
- }
- // Only correct a reported fallback. Never issue an automatic command to lower the target.
- if(current>min+.01 || target<=current+.01)return;
- const key=id+"|"+target;
- this._setpointRestoreInFlight??=new Set();this._setpointRestoreAttempts??=new Map();
- if(this._setpointRestoreInFlight.has(key))return;
- const attempts=this._setpointRestoreAttempts.get(key)??0;
- this._setpointRestoreAttempts.set(key,Math.min(attempts+1,5));this._setpointRestoreInFlight.add(key);
- const finish=()=>{
-  this._setpointRestoreTimer=setTimeout(()=>{
-   this._setpointRestoreTimer=void 0;this._setpointRestoreInFlight.delete(key);
-   if(!this.isConnected)return;
-   const latestSaved=this._getSavedSetpoint(id),latestEntity=this.hass?.states?.[id],latest=latestEntity?.attributes?.temperature===undefined||latestEntity?.attributes?.temperature===null?NaN:parseFloat(latestEntity.attributes.temperature);
-   if(!latestSaved?.pendingRestore||Math.abs(latestSaved.temperature-target)>.01)return;
-   if(latestEntity&&!["off","unknown","unavailable"].includes(latestEntity.state)&&Number.isFinite(latest)&&Math.abs(latest-target)<=.01){
-    this._lastSupportedTargetByEntity??=new Map();this._lastSupportedTargetByEntity.set(id,target);this._saveSetpoint(id,target,false);this._setpointRestoreAttempts.delete(key);return;
-   }
-   this._restoreSavedSetpointIfNeeded();
-  },attempts>=4?60000:1000);
- };
- try{
-  this._restoreDisplayTarget=target;
-  Promise.resolve(this.hass.callService("climate","set_temperature",{entity_id:id,temperature:target})).then(finish,error=>{console.warn("[modern-thermostat] Could not restore the saved setpoint after switching the thermostat on",error);finish();});
- }catch(error){console.warn("[modern-thermostat] Could not restore the saved setpoint after switching the thermostat on",error);finish();}
-}
 _syncWindowAutomation(){
  const enabled=this._config?.window_auto_off===true;
- if(!enabled){if(this._windowTimer!==void 0){clearTimeout(this._windowTimer);this._windowTimer=void 0;}const state=this._getWindowOpenState();if(this._getSavedWindowMode()&&(state===false||this._windowAutomationEnabled))this._restoreWindowMode(true);this._windowAutomationEnabled=false;this._windowLastOpen=state;return;}
- const newlyEnabled=!this._windowAutomationEnabled;const source=this._config?.window_entity||this._config?.entity,sourceChanged=source!==this._windowTrackedSource;this._windowTrackedSource=source;this._windowAutomationEnabled=true;if(newlyEnabled||sourceChanged)this._windowLastOpen=null;if(!this.hass||!this._config?.entity)return;
- const open=this._getWindowOpenState();if(open===null){if(this._windowTimer!==void 0){clearTimeout(this._windowTimer);this._windowTimer=void 0;}this._windowLastOpen=null;return;}
- if(open===this._windowLastOpen)return;this._windowLastOpen=open;if(this._windowTimer!==void 0)clearTimeout(this._windowTimer);
-  const value=Number(open?this._config.window_open_delay_seconds??60:this._config.window_close_delay_seconds??180),delay=Math.max(0,Math.min(3600,Number.isFinite(value)?value:(open?60:180)))*1000;
- this._windowTimer=setTimeout(()=>{this._windowTimer=void 0;if(open)this._turnOffForWindowOpen();else this._restoreWindowMode();},delay);
+ if(!enabled){
+  clearTimeout(this._windowTimer);
+  this._windowTimer=undefined;
+  if(this._windowAutomationEnabled)this._clearSavedWindowMode();
+  this._awaitingWindowOff=undefined;
+  this._windowAutomationEnabled=false;
+  this._windowLastOpen=null;
+  return;
+ }
+ const entity=this.hass?.states?.[this._config.entity];
+ const source=this._windowRestoreKey();
+ if(!this._windowAutomationEnabled || this._windowTrackedSource!==source)this._windowLastOpen=null;
+ this._windowTrackedSource=source;
+ this._windowAutomationEnabled=true;
+ const available=entity && this._isUsableState(entity.state) && this.hass.connection?.connected!==false;
+ if(available && entity.state==="off" && this._awaitingWindowOff===source)this._awaitingWindowOff=undefined;
+ const open=available?this._getWindowOpenState():null;
+ if(open===this._windowLastOpen && open!==null)return;
+ clearTimeout(this._windowTimer);
+ this._windowTimer=undefined;
+ this._windowLastOpen=open;
+ if(open===null)return;
+ const seconds=open?this._config.window_open_delay_seconds:this._config.window_close_delay_seconds;
+ this._windowTimer=setTimeout(()=>{
+  this._windowTimer=undefined;
+  if(!this.isConnected || source!==this._windowRestoreKey() || this.hass?.connection?.connected===false)return;
+  if(open)this._turnOffForWindowOpen();
+  else this._restoreWindowMode();
+ },seconds*1000);
 }
 async _turnOffForWindowOpen(){
  if(this._config?.window_auto_off!==true||this._getWindowOpenState()!==true)return;
@@ -2312,36 +2234,35 @@ async _turnOffForWindowOpen(){
   console.info("[modern-thermostat] Window auto-off skipped: this climate entity does not report off/turn_off support.");
   return;
  }
- const savedMode=this._getSavedWindowMode(),attrs=entity.attributes??{};
- const savedSetpoint=this._getSavedSetpoint(id),currentTarget=attrs.temperature===undefined||attrs.temperature===null?NaN:parseFloat(attrs.temperature);
- const rememberedTarget=this._lastSupportedTargetByEntity?.get(id),targetToRestore=savedSetpoint?.temperature ?? (Number.isFinite(rememberedTarget)?rememberedTarget:currentTarget);
- if(Number.isFinite(targetToRestore))this._saveSetpoint(id,targetToRestore,true,true);
+ const windowKey=this._windowRestoreKey(),savedMode=this._getSavedWindowMode();
+ this._awaitingWindowOff=windowKey;
  if(!savedMode)this._saveWindowMode(mode);
  try{
   if(supportsTurnOff)await this.hass.callService("climate","turn_off",{entity_id:id});
   else await this.hass.callService("climate","set_hvac_mode",{entity_id:id,hvac_mode:"off"});
-  this._windowForcedMode=mode;
  }catch(error){
-  const latest=this.hass?.states?.[id];
-  const latestTarget=latest?.attributes?.temperature===undefined||latest?.attributes?.temperature===null?NaN:parseFloat(latest.attributes.temperature);
-  const minTarget=Number.isFinite(parseFloat(latest?.attributes?.min_temp))?parseFloat(latest.attributes.min_temp):5;
-  const targetDropped=Number.isFinite(targetToRestore)&&Number.isFinite(latestTarget)&&latestTarget<=minTarget+.01&&targetToRestore>latestTarget+.01;
-  if(latest?.state==="off"||targetDropped){this._saveSetpoint(id,targetToRestore,true,false);setTimeout(()=>this._restoreSavedSetpointIfNeeded(),0);}
-  else if(Number.isFinite(targetToRestore))this._saveSetpoint(id,targetToRestore,false,false);
-  if(!savedMode)this._clearSavedWindowMode();
+  if(this._awaitingWindowOff===windowKey)this._awaitingWindowOff=undefined;
+  if(!savedMode&&this._windowRestoreKey()===windowKey)this._clearSavedWindowMode();
   console.warn("[modern-thermostat] Could not turn thermostat off for open window",error);
  }
 }
-async _restoreWindowMode(force=false){
- const mode=this._getSavedWindowMode();if(!mode||(!force&&(this._config?.window_auto_off!==true||this._getWindowOpenState()!==false)))return;
+async _restoreWindowMode(){
+ const windowKey=this._windowRestoreKey(),mode=this._getSavedWindowMode();if(!mode||(this._config?.window_auto_off!==true||this._getWindowOpenState()!==false))return;
  const id=this._config?.entity,entity=this.hass?.states?.[id];if(!entity)return;
  if(!this._isUsableState(entity.state)||this.hass?.connection?.connected===false){this._windowLastOpen=null;return;}
- if(entity.state!=="off"){this._clearSavedWindowMode();this._windowForcedMode=void 0;return;}
+ if(entity.state!=="off"){
+  if(this._awaitingWindowOff===windowKey){
+   this._windowLastOpen=null;
+   return;
+  }
+  this._clearSavedWindowMode();
+  return;
+ }
+ this._awaitingWindowOff=undefined;
  const modes=entity.attributes?.hvac_modes;
  if(!Array.isArray(modes)||!modes.length){this._windowLastOpen=null;return;}
- if(!modes.includes(mode)){this._clearSavedWindowMode();this._windowForcedMode=void 0;return;}
- const savedSetpoint=this._getSavedSetpoint(id);if(savedSetpoint)this._saveSetpoint(id,savedSetpoint.temperature,true);
- try{await this.hass.callService("climate","set_hvac_mode",{entity_id:id,hvac_mode:mode});this._clearSavedWindowMode();this._windowForcedMode=void 0;setTimeout(()=>this._restoreSavedSetpointIfNeeded(),400);}catch(error){console.warn("[modern-thermostat] Could not restore thermostat mode after window closed",error);}
+ if(!modes.includes(mode)){this._clearSavedWindowMode();return;}
+ try{await this.hass.callService("climate","set_hvac_mode",{entity_id:id,hvac_mode:mode});if(this._windowRestoreKey()===windowKey)this._clearSavedWindowMode();}catch(error){console.warn("[modern-thermostat] Could not restore thermostat mode after window closed",error);}
 }
 _getBoostCountdownInfo(){
  const entity=this.hass?.states?.[this._config?.entity];
@@ -2547,20 +2468,21 @@ _togglePanel(t){
   if(this._error){const localizer=this._refreshLocalizer(),message=this._error.includes("Missing required field: entity")?localizer.ui("error_entity_required"):this._error.includes("Entity must be a climate entity")?localizer.ui("error_entity_type"):this._error;return I`<ha-card><div class="mt-error"><ha-icon icon="mdi:alert-circle"></ha-icon>${message}</div></ha-card>`;}
   if(!this._config||!this.hass)return B;
   const t=this._refreshLocalizer(),e=this.hass.states[this._config.entity];
-  this._trackSetpointConnection();
-  if(!e||!this._isUsableState(e.state))this._markSetpointGap();
   if(!e)return I`<ha-card><div class="mt-error"><ha-icon icon="mdi:help-circle"></ha-icon>${t.ui("error_entity_not_found")}: ${this._config.entity}</div></ha-card>`;
   if(!this._isUsableState(e.state))return I`<div class="mt-unified-card mode-off"><ha-card><div class="mt-error"><ha-icon icon="mdi:thermometer-off"></ha-icon>${t.ui("unavailable")}: ${this._config.entity}</div></ha-card></div>`;
 
-  const observedTarget=this._observeSetpoint(this._config.entity,e);
-  const saved=this._getSavedSetpoint(this._config.entity);
+  const targetState=JSON.stringify([e.state,e.attributes.temperature,e.attributes.target_temp_low,e.attributes.target_temp_high]);
+  if(this._reportedTargetState!==targetState){
+    this._optimisticTarget=this._optimisticLow=this._optimisticHigh=undefined;
+    this._reportedTargetState=targetState;
+  }
   const rawTarget=e.attributes.temperature;
+  const reading=this._setpointReading(e);
   if(this._setpointConfirmed(this._optimisticTarget,rawTarget))this._optimisticTarget=undefined;
-  if(this._setpointConfirmed(this._restoreDisplayTarget,rawTarget))this._restoreDisplayTarget=undefined;
   if(this._setpointConfirmed(this._optimisticLow,e.attributes.target_temp_low))this._optimisticLow=undefined;
   if(this._setpointConfirmed(this._optimisticHigh,e.attributes.target_temp_high))this._optimisticHigh=undefined;
-  const desired=this._optimisticTarget ?? this._restoreDisplayTarget ?? (saved?.pendingRestore?saved.temperature:undefined);
-  const targetTemp=desired ?? observedTarget;
+  const desired=this._optimisticTarget;
+  const targetTemp=desired ?? (reading.valid?reading.current:null);
   const targetMismatch=Number.isFinite(desired)&&!this._setpointConfirmed(desired,rawTarget);
 
   const i={
@@ -3069,23 +2991,28 @@ _renderStatusBar(humidity,e,i,valveRawUnit,localizer){
       ${a.map(t=>{const e=this.hass?.states[t.entity];if(!e||!this._isUsableState(e.state))return B;const i=e.state,a=this._localizer.unit(t.unit??e.attributes.unit_of_measurement??""),r=t.icon??e.attributes.icon??"mdi:information-outline",o=t.decimals,s=void 0===o||isNaN(Number(i))?i:Number(i).toFixed(o);return I`<div class="mt-stat mt-info-pill" data-history-entity=${t.entity} role="button" tabindex="0" title=${(t.name??e.attributes?.friendly_name??t.entity)+" · "+localizer.ui("hold_history")}><ha-icon icon=${jt(r)}></ha-icon><span class="mt-stat-val">${s}${a}</span></div>`})}
     </div>
   `;var r}
+_expirePendingTargets(){
+  clearTimeout(this._pendingTargetTimer);
+  this._pendingTargetTimer=setTimeout(()=>{
+    this._optimisticTarget=this._optimisticLow=this._optimisticHigh=undefined;
+  },5000);
+}
 _adjustTemp(t,e){
+  if(this.hass?.connection?.connected===false||this._isWindowOpen())return;
   if(!e?.temperatureLimitsValid||!Number.isFinite(e.step)||e.step<=0||!Number.isFinite(e.minTemp)||!Number.isFinite(e.maxTemp)||e.minTemp>=e.maxTemp)return;
-  if(this._config.window_entity&&"on"===this.hass.states[this._config.window_entity]?.state)return;
   const i=void 0!==this._optimisticTarget?this._optimisticTarget:e.targetTemp;
   if(null===i||!isFinite(i))return;
   const minT=Math.min(e.minTemp,e.maxTemp);
   const maxT=Math.max(e.minTemp,e.maxTemp);
   const a=Nt(Ht(i+t,e.step),minT,maxT);
   if(!isFinite(a))return;
-  this._restoreDisplayTarget=undefined;
+  this._expirePendingTargets();
   this._optimisticTarget=a;
   const serviceTemp=Nt(a,minT,maxT);
-  const entityId=this._config.entity,climateEntity=this.hass.states?.[entityId],pendingRestore=climateEntity?.state==="off";
+  const entityId=this._config.entity;
   try{
-    const result=this.hass.callService("climate","set_temperature",{entity_id:entityId,temperature:serviceTemp});
-    if(result&&typeof result.then==="function")result.then(()=>{if(this._config.entity!==entityId || this._optimisticTarget!==serviceTemp)return;this._lastSupportedTargetByEntity??=new Map();this._lastSupportedTargetByEntity.set(entityId,serviceTemp);this._saveSetpoint(entityId,serviceTemp,pendingRestore);}).catch(error=>console.warn("[modern-thermostat] Could not set the requested temperature",error));
-    else{this._lastSupportedTargetByEntity??=new Map();this._lastSupportedTargetByEntity.set(entityId,serviceTemp);this._saveSetpoint(entityId,serviceTemp,pendingRestore);}
+    Promise.resolve(this.hass.callService("climate","set_temperature",{entity_id:entityId,temperature:serviceTemp}))
+      .catch(error=>console.warn("[modern-thermostat] Could not set the requested temperature",error));
   }catch(error){console.warn("[modern-thermostat] Could not set the requested temperature",error);}
   // Optional: nach Sollwertänderung Handbetrieb aktivieren
   if(!0===this._config.manual_on_temperature_change){
@@ -3093,22 +3020,24 @@ _adjustTemp(t,e){
     if(climateEntity){
       const caps=this._resolveControlModeCapabilities(climateEntity);
       if(caps.available&&caps.current!=="manual"){
-        setTimeout(()=>this._setControlMode("manual",caps),200);
+        setTimeout(()=>{if(this.isConnected && this._config.entity===entityId && !this._isWindowOpen())this._setControlMode("manual",caps);},200);
       }
     }
   }
 }
 _adjustDual(t,e,i){
+  if(this.hass?.connection?.connected===false||this._isWindowOpen())return;
   if(!i?.temperatureLimitsValid||!Number.isFinite(i.step)||i.step<=0||!Number.isFinite(i.minTemp)||!Number.isFinite(i.maxTemp)||i.minTemp>=i.maxTemp)return;
-  if(this._config.window_entity&&"on"===this.hass.states[this._config.window_entity]?.state)return;
   const a=void 0!==this._optimisticHigh?this._optimisticHigh:i.targetTempHigh;
   const r=void 0!==this._optimisticLow?this._optimisticLow:i.targetTempLow;
   if(null===a||null===r||!isFinite(a)||!isFinite(r))return;
   const minT=Math.min(i.minTemp,i.maxTemp);
   const maxT=Math.max(i.minTemp,i.maxTemp);
+  if(r<minT || a>maxT || a-r<i.step)return;
   let o=a,s=r;
   "high"===t?o=Nt(Ht(a+e,i.step),r+i.step,maxT):s=Nt(Ht(r+e,i.step),minT,a-i.step);
   if(!isFinite(o)||!isFinite(s))return;
+  this._expirePendingTargets();
   this._optimisticHigh=o;
   this._optimisticLow=s;
   const serviceHigh=Nt(o,minT,maxT);
@@ -3120,23 +3049,15 @@ async _turnOffClimate(){
   const entityId=this._config.entity,entity=this.hass.states?.[entityId],attrs=entity?.attributes??{};
   const modes=Array.isArray(attrs.hvac_modes)?attrs.hvac_modes:[],features=Number(attrs.supported_features??0);
   const supportsTurnOff=Number.isFinite(features)&&(features&128)!==0;
-  const currentTarget=attrs.temperature===undefined||attrs.temperature===null?NaN:parseFloat(attrs.temperature),savedTarget=this._getSavedSetpoint(entityId);
-  const rememberedTarget=this._lastSupportedTargetByEntity?.get(entityId),targetToRestore=savedTarget?.temperature ?? (Number.isFinite(rememberedTarget)?rememberedTarget:currentTarget);
   if(!supportsTurnOff&&!modes.includes("off")){
     console.info("[modern-thermostat] Off command skipped: this climate entity does not report off/turn_off support.");
     return;
   }
-  if(Number.isFinite(targetToRestore))this._saveSetpoint(entityId,targetToRestore,true,true);
   try{
     if(supportsTurnOff)await this.hass.callService("climate","turn_off",{entity_id:entityId});
     else await this.hass.callService("climate","set_hvac_mode",{entity_id:entityId,hvac_mode:"off"});
     setTimeout(()=>{"hvac"===this._activePanel&&(this._activePanel="none")},320);
   }catch(error){
-    const latest=this.hass.states?.[entityId],latestTarget=latest?.attributes?.temperature===undefined||latest?.attributes?.temperature===null?NaN:parseFloat(latest.attributes.temperature);
-    const minTarget=Number.isFinite(parseFloat(latest?.attributes?.min_temp))?parseFloat(latest.attributes.min_temp):5;
-    const targetDropped=Number.isFinite(targetToRestore)&&Number.isFinite(latestTarget)&&latestTarget<=minTarget+.01&&targetToRestore>latestTarget+.01;
-    if((latest?.state==="off"||targetDropped)&&Number.isFinite(targetToRestore)){this._saveSetpoint(entityId,targetToRestore,true,false);setTimeout(()=>this._restoreSavedSetpointIfNeeded(),0);}
-    else if(Number.isFinite(targetToRestore))this._saveSetpoint(entityId,targetToRestore,false,false);
     console.warn("[modern-thermostat] Could not turn thermostat off",error);
   }
 }
@@ -3145,11 +3066,9 @@ _setMode(mode){
   if(mode==="off"){void this._turnOffClimate();return;}
   const entityId=this._config.entity,entity=this.hass.states?.[entityId],modes=entity?.attributes?.hvac_modes;
   if(!Array.isArray(modes)||!modes.includes(mode))return;
-  const wasOff=entity?.state==="off",savedTarget=this._getSavedSetpoint(entityId);
-  if(wasOff&&savedTarget)this._saveSetpoint(entityId,savedTarget.temperature,true);
   try{
-   const result=this.hass.callService("climate","set_hvac_mode",{entity_id:entityId,hvac_mode:mode});
-   if(wasOff)Promise.resolve(result).then(()=>setTimeout(()=>this._restoreSavedSetpointIfNeeded(),400)).catch(error=>console.warn("[modern-thermostat] Could not switch thermostat mode back on",error));
+   Promise.resolve(this.hass.callService("climate","set_hvac_mode",{entity_id:entityId,hvac_mode:mode}))
+     .catch(error=>console.warn("[modern-thermostat] Could not switch thermostat mode",error));
   }catch(error){console.warn("[modern-thermostat] Could not switch thermostat mode back on",error);}
   setTimeout(()=>{"hvac"===this._activePanel&&(this._activePanel="none")},320);
 }
@@ -3157,13 +3076,12 @@ _setMode(mode){
 
 disconnectedCallback(){
   this._cancelHeaderHold();
-  this._setpointConnection?.removeEventListener?.("disconnected",this._onSetpointDisconnect);
-  this._setpointConnection=undefined;
-  this._markSetpointGap();
   this._endValueHold();
   this._valueHistoryDialog?.close();
   super.disconnectedCallback();
-  if(this._setpointRestoreTimer!==undefined){clearTimeout(this._setpointRestoreTimer);this._setpointRestoreTimer=void 0;this._setpointRestoreInFlight?.clear();}
+  clearTimeout(this._pendingTargetTimer);
+  this._optimisticTarget=this._optimisticLow=this._optimisticHigh=undefined;
+  this._windowLastOpen=null;
   if(this._windowTimer!==void 0){clearTimeout(this._windowTimer);this._windowTimer=void 0;}
   if(this._boostTimer!==void 0){clearInterval(this._boostTimer);this._boostTimer=void 0;}
 }
@@ -3171,7 +3089,6 @@ updated(t){
   super.updated(t);
   this._syncWindowAutomation();
   this._syncBoostCountdown();
-  this._restoreSavedSetpointIfNeeded();
   if(this._isWindowOpen()&&"none"!==this._activePanel){
     this._activePanel="none";
   }

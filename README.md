@@ -2,7 +2,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/Letasil/modern-thermostat?label=Latest%20Release)](https://github.com/Letasil/modern-thermostat/releases)
 
-A standalone Home Assistant Lovelace thermostat card. The trend chart, setpoint history, hover details, and nine language files are included.
+Modern Thermostat is a responsive Lovelace card for Home Assistant by [SmartSphere](https://www.smart-sphere.eu/). The trend chart, setpoint history, hover details, and nine language files are included.
 
 ## Features
 
@@ -15,8 +15,7 @@ A standalone Home Assistant Lovelace thermostat card. The trend chart, setpoint 
 - Built-in temperature trend toggled by a button when a configured trend sensor has a usable value; it joins the thermostat in one continuous card
 - Trend line with threshold colors, fading fill, extrema, times, setpoint history, and localized hover
 - Optional window-contact automation with independent open and close delays; disabled by default
-- Off controls are limited to modes/services advertised by the climate entity. If switching off drops the target to its minimum (commonly 5 °C), the card retains and restores the last confirmed setpoint, including when the integration keeps reporting an active HVAC mode.
-- Setpoint recovery preserves the previous target across connection loss and off/on transitions. Unconfirmed targets stay red until Home Assistant reports the requested value.
+- Setpoint buttons send explicit user adjustments. Dashboard loading, reconnecting, and HVAC or window changes use the target reported by Home Assistant.
 - Press and hold an individual reading to open its history. Holding the room name or icon opens the thermostat details.
 - Expandable, localized editor sections with wide stacked window delay sliders
 - German, English, Spanish, French, Dutch, Polish, Russian, Turkish, and Arabic translations
@@ -78,13 +77,13 @@ The release publishes a standalone asset named exactly `modern-thermostat.js`, w
 
 ### Manual installation
 
-1. Download the `modern-thermostat-v2.6.1.zip` release asset.
+1. Download the `modern-thermostat-v2.6.2.zip` release asset.
 2. Copy `modern-thermostat.js` and the complete `translations/` folder into `config/www/community/modern-thermostat/`.
 3. Add the resource as a JavaScript module:
 
 ```yaml
 resources:
-  - url: /local/community/modern-thermostat/modern-thermostat.js?v=2.6.1
+  - url: /local/community/modern-thermostat/modern-thermostat.js?v=2.6.2
     type: module
 ```
 
@@ -97,7 +96,7 @@ type: custom:modern-thermostat
 entity: climate.xxxxxx
 ```
 
-### Example with sensors and window automation
+### Example with sensors and an externally managed window contact
 Replace xxxxxx with the entity name
 
 ```yaml
@@ -131,6 +130,8 @@ type: custom:modern-thermostat
     humidity_entity: sensor.xxxxxx
     window_auto_off: false
 ```
+
+When a Home Assistant script handles the window contact, keep `window_auto_off: false`. On window close, the script or device schedule determines the active target. Reload every dashboard client after upgrading so older tabs stop running the previous card. If an existing configuration sets `window_auto_off: true`, the option takes effect after this update.
 
 The graphical editor groups settings under **Thermostat**, **Sensors**, **Display**, and **Window automation**. The Boost option uses the same dimensions as the other mode buttons and highlights when active. Its live remaining-time display appears when the climate entity exposes boost timing data. In standard mode, sensor pills appear when values are available. The Trend button opens or closes the built-in chart when the selected sensor has a usable value. Compact mode keeps room/status, temperature, available humidity, and HVAC/setpoint controls; normal mode retains its HVAC and setpoint buttons. The window feature is disabled by default. When enabled, it turns the thermostat off after the open delay only if Home Assistant reports that the climate entity supports the off mode or TURN_OFF feature. Otherwise, it skips the off command without changing the target temperature. It restores the previous HVAC mode after the close delay. Delay sliders use seconds from 0 to 3600. Window automation runs in the browser while the dashboard is open; use a Home Assistant automation if it must run independently.
 

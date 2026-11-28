@@ -1,0 +1,216 @@
+import "../modern-thermostat.js";
+
+const report = document.querySelector("#result");
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+const calls = [];
+const passed = [];
+const errors = [];
+let nextId = 0;
+window.addEventListener("error", e => errors.push(e.message));
+window.addEventListener("unhandledrejection", e => errors.push(String(e.reason)));
+
+function check(condition, label) {
+  if (!condition) throw new Error(label + " | service calls " + JSON.stringify(calls));
+  passed.push(label);
+}
+const baseAttrs = {min_temp:4, max_temp:30, temperature:21, current_temperature:20,
+  target_temp_step:0.5, hvac_modes:["off","heat","auto","cool"], preset_modes:["boost"]};
+function fixture(options = {}) {
+  const id = "climate.test_" + ++nextId;
+  const contact = "binary_sensor.window_" + nextId;
+  const card = document.createElement("modern-thermostat");
+  const config = {entity:id, window_entity:contact, window_open_delay_seconds:0,
+    window_close_delay_seconds:0, ...options};
+  card.setConfig(config);
+  const update = async (mode, temperature, windowState = "off", attrs = {}, connected = true) => {
+    card.hass = {language:"en", config:{unit_system:{temperature:"°C"}}, connection:{connected},
+      states:{[id]:{entity_id:id,state:mode,attributes:{...baseAttrs, temperature,...attrs}},
+        [contact]:{entity_id:contact,state:windowState,attributes:{}}},
+      callService:(domain, service, data) => {
+        calls.push({domain,service,...data});
+        return Promise.resolve();
+      }};
+    await card.updateComplete;
+    await pause(12);
+  };
+  const root = () => card.shadowRoot;
+  const target = () => root().querySelector("button[data-history-entity] .mt-main-btn-value")?.textContent;
+  const click = selector => {
+    const button=root().querySelector(selector);
+    if (!button) throw Error("Missing control " + selector);
+    button.click();
+    return card.updateComplete;
+  };
+  document.body.append(card);
+  return {card,id,contact,config,update,root,target,click};
+}
+async function run() {
+  const rooms = [fixture(),fixture({compact:true}),fixture({window_auto_off:false})];
+  for (const room of rooms) {
+    localStorage.setItem("modern-thermostat:setpoint:"+room.id, JSON.stringify({temperature:30,pendingRestore:true}));
+    localStorage.setItem("modern-thermostat:window-restore:"+room.id,"heat");
+  }
+  for (const mode of ["heat","auto","off","unknown","unavailable","heat"]) {
+    for (const value of [4,30,18.5,null,"",undefined]) {
+      await Promise.all(rooms.map(r=>r.update(mode,value)));
+      check(calls.length===0,"Passive "+mode+" / "+String(value));
+    }
+  }
+  await Promise.all(rooms.map(r=>r.update("heat",4)));
+  check(rooms.every(r=>parseFloat(r.target())===4),"Minimum shown on multiple cards with stale storage");
+  for (const r of rooms) {
+    await r.update("off",4,"on");
+    await r.update("off",18,"on");
+    await r.update("heat",18,"off");
+    check(parseFloat(r.target())===18 && !calls.length,"External window script and schedule "+r.id);
+    await r.update("heat",30,"off",{},false);
+    await r.update("heat",4);
+    r.card.remove();document.body.append(r.card);await r.card.updateComplete;
+    check(parseFloat(r.target())===4&&!calls.length,"Disconnect and remount "+r.id);
+  }
+  const r=rooms[0];
+  await r.update("heat",21);
+  await r.click("button[data-history-entity]");
+  await r.click(".mt-adj-btn:last-child");
+  check(calls.length===1 && calls[0].temperature===21.5 && calls[0].entity_id===r.id,"Explicit plus targets one room");
+  await r.update("heat",18);
+  check(parseFloat(r.target())===18,"New schedule supersedes pending adjustment");
+  await r.click(".mt-adj-btn");
+  check(calls.at(-1).temperature===17.5,"Minus uses updated schedule");
+  await r.update("heat",4);
+  check(r.root().querySelector(".mt-adj-btn").disabled,"Lower boundary");
+  await r.update("heat",30);
+  check(r.root().querySelector(".mt-adj-btn:last-child").disabled,"Upper boundary");
+  const count=calls.length;
+  await r.update("heat",20,"on");
+  await r.click("button[data-history-entity]");
+  check(!r.root().querySelector(".mt-adj-btn") && calls.length===count,"Window locks controls");
+  await r.update("heat",20,"off",{max_temp:4});
+  check(!r.target() && calls.length===count,"Invalid range disables target");
+  await r.update("heat",20);
+  await r.click(".mt-btn-row button");
+  await r.click(".mt-mode-option:has([icon='mdi:power'])");
+  check(calls.at(-1).hvac_mode==="off","Manual HVAC off");
+  await r.update("off",4);
+  await r.click(".mt-mode-option:has([icon='mdi:fire'])");
+  await r.update("heat",4);
+  check(calls.at(-1).hvac_mode==="heat" && calls.length===count+2,"Manual heat never restores a cached target");
+  for(const features of [0,128]){
+    const w=fixture({window_auto_off:true});
+    const start=calls.length;
+    await w.update("auto",21,"on",{supported_features:features});
+    check(calls.length===start+1 && calls.at(-1).service===(features?"turn_off":"set_hvac_mode"),"Opt-in open "+features);
+    await w.update("off",4,"on");
+    await w.update("off",4,"off");
+    check(calls.length===start+2 && calls.at(-1).hvac_mode==="auto","Opt-in restores mode only "+features);
+    await w.update("auto",18);
+    check(calls.length===start+2 && parseFloat(w.target())===18,"Opt-in respects schedule "+features);
+  }
+  const w=fixture({window_auto_off:true});
+  const start=calls.length;
+  await w.update("off",4,"on");await w.update("off",4,"off");
+  check(calls.length===start,"Already off stays off");
+  await w.update("heat",18,"on",{hvac_modes:["heat"]});await w.update("heat",18,"off");
+  check(calls.length===start,"No off capability");
+  await w.update("heat",18,"unknown");
+  w.card.setConfig({...w.config,window_open_delay_seconds:1});
+  await w.update("heat",18,"on");await w.update("heat",18,"off");
+  await pause(1050);
+  check(calls.length===start,"Short window opening cancels pending action");
+  await w.update("heat",18,"on");w.card.remove();await pause(1050);
+  check(calls.length===start,"Unmount cancels pending action");
+  const dual=fixture();
+  await dual.update("heat_cool",null,"off",{hvac_modes:["heat_cool"],target_temp_low:18,target_temp_high:24});
+  await dual.click("button[data-history-entity]");
+  await dual.click(".mt-dual-btn");
+  check(calls.at(-1).entity_id===dual.id && calls.at(-1).target_temp_low===17.5 && calls.at(-1).target_temp_high===24,"Dual setpoint preserves opposite bound");
+  const late=fixture({window_auto_off:true});
+  const beforeLate=calls.length;
+  await late.update("heat",21,"on");
+  await late.update("heat",21,"off"); // contact closes before the off acknowledgment
+  await late.update("off",4,"off");
+  await late.update("heat",18,"off");
+  check(calls.length===beforeLate+2 && calls.at(-1).hvac_mode==="heat","Delayed off acknowledgment restores only the operating mode");
+
+  const offline=fixture({window_auto_off:true});
+  const beforeOffline=calls.length;
+  await offline.update("heat",18,"on",{},false);
+  await offline.update("unavailable",null,"on");
+  check(calls.length===beforeOffline,"No HVAC commands while unavailable or disconnected");
+  await offline.update("heat",18,"on");
+  check(calls.length===beforeOffline+1 && calls.at(-1).hvac_mode==="off","Window state re-evaluated on recovery");
+  const errorRoom=fixture();
+  await errorRoom.update("heat",21);
+  await errorRoom.click("button[data-history-entity]");
+  let failed=0;
+  errorRoom.card.hass.callService=()=>{failed++;return Promise.reject(Error("test service rejection"));};
+  await errorRoom.click(".mt-adj-btn:last-child");
+  await pause(5200);
+  check(failed===1 && parseFloat(errorRoom.target())===21,"Rejected user command expires without retry");
+  await errorRoom.update("heat",21,"off",{},false);
+  await errorRoom.click(".mt-adj-btn:last-child");
+  check(calls.length===beforeOffline+1,"Disconnected control sends no temperature");
+
+  for(const compact of [false,true]){
+    const view=fixture({compact});
+    await view.update("heat",21,"off",{current_humidity:55,valve_position:26,battery_level:10});
+    const humidity=view.root().querySelector(".mt-humidity-row span,.mt-compact-humidity span");
+    check(humidity && getComputedStyle(humidity).fontWeight==="400","Humidity regular weight, compact="+compact);
+    const status=[...view.root().querySelectorAll(".mt-stat-val")];
+    check((compact || status.length>=2) && status.every(n=>getComputedStyle(n).fontWeight==="400"),"Status readings regular weight, compact="+compact);
+  }
+  const g=fixture({graph_entity:"sensor.test_graph"});
+  await g.update("heat",21);
+  const stamp=Date.now()/1000-60;
+  const requests=[];
+  g.card.hass={...g.card.hass, states:{...g.card.hass.states,"sensor.test_graph":{
+    entity_id:"sensor.test_graph",state:"20",attributes:{unit_of_measurement:"°C"}}},
+    callWS:async msg=>{requests.push(msg);return {"sensor.test_graph":[{s:"19",lu:stamp}],
+      [g.id]:[{s:"heat",lu:stamp,a:{temperature:21}}]};}};
+  await g.card.updateComplete;
+  await g.click("button:has([icon='mdi:chart-line'])");
+  await pause(50);
+  check(!!g.root().querySelector(".mt-chart-svg") && requests.some(m=>m.entity_ids.includes(g.id)),
+    "Trend opens with sensor and setpoint histories");
+  for(const width of [320,480,700]){
+    g.card.style.cssText="display:block;width:"+width+"px";
+    const svg=g.root().querySelector(".mt-chart-svg"),bounds=svg.getBoundingClientRect();
+    const tip=g.root().querySelector(".mt-chart-tooltip");
+    function hover(x){
+      svg.dispatchEvent(new PointerEvent("pointermove",{clientX:x,clientY:bounds.top+100}));
+      return tip.getBoundingClientRect();
+    }
+    const left=hover(bounds.left+1);
+    const right=hover(bounds.right-1);
+    check(Math.abs(left.width-right.width)<1 && left.height===right.height && right.width>110 &&
+      left.left>=bounds.left && right.right<=bounds.right+1,"Tooltip geometry at both edges, width "+width);
+  }
+  await g.click("button:has([icon='mdi:chart-line'])");
+  check(!g.root().querySelector(".mt-chart-svg"),"Trend closes");
+  let detail;
+  g.card.addEventListener("hass-more-info",event=>{detail=event.detail;});
+  const header=g.root().querySelector(".mt-header");
+  header.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));
+  check(detail?.entityId===g.id,"Keyboard opens thermostat details");
+  await g.click(".mt-btn-row button");
+  await g.click(".mt-mode-option:has([icon='mdi:rocket-launch'])");
+  check(calls.at(-1).preset_mode==="boost","Boost mode sends the selected preset");
+  const langCount=calls.length;
+  for(const language of ["de","en","es","fr","nl","tr","ru","ar","pl"]){
+    g.card.hass={...g.card.hass,language};
+    await g.card.updateComplete;
+    check(parseFloat(g.target())===21 && calls.length===langCount,"Language update "+language);
+  }
+  const editor=await dual.card.constructor.getConfigElement();editor.hass=dual.card.hass;editor.setConfig(dual.config);
+  document.body.append(editor);await editor.updateComplete;
+  check(!!editor.shadowRoot,"Editor renders");
+  check(errors.length===0,"No browser errors: "+errors.join(", "));
+}
+try {
+  await run();
+  report.textContent="PASS "+passed.length+" checks\n"+passed.join("\n");
+} catch (error) {
+  report.textContent="FAIL after "+passed.length+" checks\n"+error+"\n"+error.stack;
+}
+if (new URLSearchParams(location.search).has("report"))
+  await fetch("/test-result",{method:"POST",body:report.textContent});
