@@ -111,7 +111,9 @@
     "default_name": "Termostato",
     "battery": "Batería",
     "boost_short": "Boost",
-    "hold_history": "Mantén pulsado para abrir el historial"
+    "hold_history": "Mantén pulsado para abrir el historial",
+    "editor_window_add": "Añadir contacto de ventana",
+    "editor_window_remove": "Eliminar contacto de ventana"
   },
   "aria": {
     "decrease": "Bajar temperatura",

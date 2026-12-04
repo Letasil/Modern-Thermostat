@@ -5,6 +5,11 @@ All notable changes to **Modern Thermostat Card** are documented here.
 Format: `major.minor.patch` — [Semantic Versioning](https://semver.org/)
 
 ---
+## 2.6.3
+
+- Configure multiple window contacts. The automation turns the thermostat off after any selected contact opens and restores the previous HVAC mode only after all selected contacts report closed.
+- Keep existing single-contact `window_entity` configurations compatible.
+
 ## 2.6.2
 
 - Remove automatic temperature writes from dashboard startup, reconnects, and HVAC or window changes. Schedules and external scripts retain control of the setpoint.

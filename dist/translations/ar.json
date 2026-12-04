@@ -111,7 +111,9 @@
     "default_name": "منظم الحرارة",
     "battery": "البطارية",
     "boost_short": "تعزيز",
-    "hold_history": "اضغط مطولًا لفتح السجل"
+    "hold_history": "اضغط مطولًا لفتح السجل",
+    "editor_window_add": "إضافة مستشعر نافذة",
+    "editor_window_remove": "إزالة مستشعر نافذة"
   },
   "aria": {
     "decrease": "خفض درجة الحرارة",

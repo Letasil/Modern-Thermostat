@@ -111,7 +111,9 @@
     "default_name": "Termostat",
     "battery": "Pil",
     "boost_short": "Boost",
-    "hold_history": "Geçmişi açmak için basılı tutun"
+    "hold_history": "Geçmişi açmak için basılı tutun",
+    "editor_window_add": "Pencere kontağı ekle",
+    "editor_window_remove": "Pencere kontağını kaldır"
   },
   "aria": {
     "decrease": "Sıcaklığı düşür",

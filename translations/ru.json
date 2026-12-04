@@ -111,7 +111,9 @@
     "default_name": "Термостат",
     "battery": "Батарея",
     "boost_short": "Буст",
-    "hold_history": "Удерживайте, чтобы открыть историю"
+    "hold_history": "Удерживайте, чтобы открыть историю",
+    "editor_window_add": "Добавить датчик окна",
+    "editor_window_remove": "Удалить датчик окна"
   },
   "aria": {
     "decrease": "Понизить температуру",

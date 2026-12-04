@@ -19,13 +19,15 @@ function fixture(options = {}) {
   const id = "climate.test_" + ++nextId;
   const contact = "binary_sensor.window_" + nextId;
   const card = document.createElement("modern-thermostat");
-  const config = {entity:id, window_entity:contact, window_open_delay_seconds:0,
+  const config = {entity:id, window_open_delay_seconds:0,
     window_close_delay_seconds:0, ...options};
+  if (!config.window_entities?.length && !config.window_entity) config.window_entity=contact;
   card.setConfig(config);
-  const update = async (mode, temperature, windowState = "off", attrs = {}, connected = true) => {
+  const update = async (mode, temperature, windowState = "off", attrs = {}, connected = true, contactStates = {}) => {
+    const contacts=[...new Set([...(Array.isArray(config.window_entities)?config.window_entities:[]),config.window_entity].filter(value=>typeof value==="string"&&value.trim()).map(value=>value.trim()))];
+    const sensorStates=Object.fromEntries(contacts.map(entityId=>[entityId,{entity_id:entityId,state:entityId===contact?windowState:(contactStates[entityId]??"off"),attributes:{}}]));
     card.hass = {language:"en", config:{unit_system:{temperature:"°C"}}, connection:{connected},
-      states:{[id]:{entity_id:id,state:mode,attributes:{...baseAttrs, temperature,...attrs}},
-        [contact]:{entity_id:contact,state:windowState,attributes:{}}},
+      states:{[id]:{entity_id:id,state:mode,attributes:{...baseAttrs, temperature,...attrs}},...sensorStates},
       callService:(domain, service, data) => {
         calls.push({domain,service,...data});
         return Promise.resolve();
@@ -119,6 +121,18 @@ async function run() {
   check(calls.length===start,"Short window opening cancels pending action");
   await w.update("heat",18,"on");w.card.remove();await pause(1050);
   check(calls.length===start,"Unmount cancels pending action");
+  const contactA="binary_sensor.window_multi_a",contactB="binary_sensor.window_multi_b";
+  const multi=fixture({window_entities:[contactA,contactB],window_auto_off:true});
+  const beforeMulti=calls.length;
+  await multi.update("heat",21,"off",{supported_features:128},true,{[contactA]:"off",[contactB]:"on"});
+  check(calls.length===beforeMulti+1&&calls.at(-1).service==="turn_off","Any open configured contact turns thermostat off");
+  await multi.update("off",4,"off",{supported_features:128},true,{[contactA]:"off",[contactB]:"on"});
+  check(calls.length===beforeMulti+1,"One remaining open contact prevents restoration");
+  await multi.update("off",4,"off",{supported_features:128},true,{[contactA]:"unknown",[contactB]:"off"});
+  check(calls.length===beforeMulti+1,"Unknown contact prevents restoration");
+  await multi.update("off",4,"off",{supported_features:128},true,{[contactA]:"off",[contactB]:"off"});
+  check(calls.length===beforeMulti+2&&calls.at(-1).hvac_mode==="heat","All configured contacts closed restores previous HVAC mode");
+
   const dual=fixture();
   await dual.update("heat_cool",null,"off",{hvac_modes:["heat_cool"],target_temp_low:18,target_temp_high:24});
   await dual.click("button[data-history-entity]");
@@ -204,6 +218,15 @@ async function run() {
   const editor=await dual.card.constructor.getConfigElement();editor.hass=dual.card.hass;editor.setConfig(dual.config);
   document.body.append(editor);await editor.updateComplete;
   check(!!editor.shadowRoot,"Editor renders");
+  check(editor.shadowRoot.querySelectorAll(".window-contact-row").length===1,"Editor renders the existing single window contact");
+  editor.shadowRoot.querySelector(".window-contact-add").click();await editor.updateComplete;
+  check(editor.shadowRoot.querySelectorAll(".window-contact-row").length===2,"Editor adds a second window contact");
+  const secondPicker=editor.shadowRoot.querySelectorAll(".window-contact-row ha-entity-picker")[1];
+  secondPicker.dispatchEvent(new CustomEvent("value-changed",{detail:{value:"binary_sensor.window_added"},bubbles:true,composed:true}));
+  await editor.updateComplete;
+  check(editor._config.window_entities.includes("binary_sensor.window_added"),"Editor saves the selected additional contact");
+  editor.shadowRoot.querySelectorAll(".window-contact-remove")[1].click();await editor.updateComplete;
+  check(!editor._config.window_entities.includes("binary_sensor.window_added"),"Editor removes an additional contact");
   check(errors.length===0,"No browser errors: "+errors.join(", "));
 }
 try {

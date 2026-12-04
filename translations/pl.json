@@ -111,7 +111,9 @@
     "default_name": "Termostat",
     "battery": "Bateria",
     "boost_short": "Boost",
-    "hold_history": "Przytrzymaj, aby otworzyć historię"
+    "hold_history": "Przytrzymaj, aby otworzyć historię",
+    "editor_window_add": "Dodaj czujnik okna",
+    "editor_window_remove": "Usuń czujnik okna"
   },
   "aria": {
     "decrease": "Obniż temperaturę",

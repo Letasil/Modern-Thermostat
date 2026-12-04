@@ -111,7 +111,9 @@
     "default_name": "Thermostat",
     "battery": "Batterie",
     "boost_short": "Boost",
-    "hold_history": "Gedrückt halten, um den Verlauf zu öffnen"
+    "hold_history": "Gedrückt halten, um den Verlauf zu öffnen",
+    "editor_window_add": "Fensterkontakt hinzufügen",
+    "editor_window_remove": "Fensterkontakt entfernen"
   },
   "aria": {
     "decrease": "Temperatur senken",

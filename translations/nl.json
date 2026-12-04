@@ -111,7 +111,9 @@
     "default_name": "Thermostaat",
     "battery": "Batterij",
     "boost_short": "Boost",
-    "hold_history": "Houd ingedrukt om de geschiedenis te openen"
+    "hold_history": "Houd ingedrukt om de geschiedenis te openen",
+    "editor_window_add": "Raamcontact toevoegen",
+    "editor_window_remove": "Raamcontact verwijderen"
   },
   "aria": {
     "decrease": "Temperatuur verlagen",

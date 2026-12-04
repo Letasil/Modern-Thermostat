@@ -111,7 +111,9 @@
     "default_name": "Thermostat",
     "battery": "Battery",
     "boost_short": "Boost",
-    "hold_history": "Press and hold to open history"
+    "hold_history": "Press and hold to open history",
+    "editor_window_add": "Add window contact",
+    "editor_window_remove": "Remove window contact"
   },
   "aria": {
     "decrease": "Decrease temperature",
