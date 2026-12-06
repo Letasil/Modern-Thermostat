@@ -9,3 +9,5 @@
 5. Publish only after the draft and installation are checked.
 
 The ZIP contains `modern-thermostat.js` and `translations/` at the archive root. The JavaScript includes embedded translations as a fallback for single-file Marketplace installation.
+
+A merge to main with a commit title beginning with `[release] ` runs the browser tests and package checks, then publishes the version in VERSION.txt. Manual workflow runs still create a draft.

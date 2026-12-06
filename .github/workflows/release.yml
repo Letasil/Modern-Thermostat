@@ -1,5 +1,8 @@
 name: Release
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       version:
@@ -8,14 +11,19 @@ on:
         default: "2.6.3"
 jobs:
   release:
+    if: github.event_name != 'push' || startsWith(github.event.head_commit.message, '[release] ')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Run dashboard browser tests
+        run: python3 tests/browser.py
+      - id: version
+        run: echo "value=$(cat VERSION.txt)" >> "$GITHUB_OUTPUT"
       - name: Verify release version and package files
         env:
-          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_VERSION: ${{ inputs.version || steps.version.outputs.value }}
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -44,14 +52,15 @@ jobs:
               raise SystemExit("Embedded translations differ from JSON sources")
           PY
       - name: Create release archive
-        run: zip -r modern-thermostat-v${{ inputs.version }}.zip modern-thermostat.js translations
-      - name: Create draft GitHub release
+        run: zip -r modern-thermostat-v${{ steps.version.outputs.value }}.zip modern-thermostat.js translations
+      - name: Create GitHub release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ inputs.version }}
-          name: modern-thermostat V${{ inputs.version }}
+          tag_name: v${{ steps.version.outputs.value }}
+          name: modern-thermostat V${{ steps.version.outputs.value }}
           body_path: GITHUB_RELEASE_NOTES.md
-          draft: true
+          draft: ${{ github.event_name == 'workflow_dispatch' }}
           files: |
             modern-thermostat.js
-            modern-thermostat-v${{ inputs.version }}.zip
+            modern-thermostat-v${{ steps.version.outputs.value }}.zip

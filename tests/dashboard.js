@@ -124,7 +124,7 @@ async function run() {
   const contactA="binary_sensor.window_multi_a",contactB="binary_sensor.window_multi_b";
   const multi=fixture({window_entities:[contactA,contactB],window_auto_off:true});
   const beforeMulti=calls.length;
-  await multi.update("heat",21,"off",{supported_features:128},true,{[contactA]:"off",[contactB]:"on"});
+  await multi.update("heat",21,"off",{supported_features:128},true,{[contactA]:"on",[contactB]:"on"});
   check(calls.length===beforeMulti+1&&calls.at(-1).service==="turn_off","Any open configured contact turns thermostat off");
   await multi.update("off",4,"off",{supported_features:128},true,{[contactA]:"off",[contactB]:"on"});
   check(calls.length===beforeMulti+1,"One remaining open contact prevents restoration");
@@ -221,10 +221,15 @@ async function run() {
   check(editor.shadowRoot.querySelectorAll(".window-contact-row").length===1,"Editor renders the existing single window contact");
   editor.shadowRoot.querySelector(".window-contact-add").click();await editor.updateComplete;
   check(editor.shadowRoot.querySelectorAll(".window-contact-row").length===2,"Editor adds a second window contact");
+  editor.setConfig({...dual.config});await editor.updateComplete;
+  check(editor.shadowRoot.querySelectorAll(".window-contact-row").length===2,"Pending selection survives parent config refresh");
+  let saved;editor.addEventListener("config-changed",event=>saved=event.detail.config);
   const secondPicker=editor.shadowRoot.querySelectorAll(".window-contact-row ha-entity-picker")[1];
   secondPicker.dispatchEvent(new CustomEvent("value-changed",{detail:{value:"binary_sensor.window_added"},bubbles:true,composed:true}));
   await editor.updateComplete;
   check(editor._config.window_entities.includes("binary_sensor.window_added"),"Editor saves the selected additional contact");
+  editor.setConfig(JSON.parse(JSON.stringify(saved)));await editor.updateComplete;
+  check(saved.window_entities.length===2 && saved.window_entities[0]===dual.contact && !saved.window_entity,"Both contact IDs survive config round trip");
   editor.shadowRoot.querySelectorAll(".window-contact-remove")[1].click();await editor.updateComplete;
   check(!editor._config.window_entities.includes("binary_sensor.window_added"),"Editor removes an additional contact");
   check(errors.length===0,"No browser errors: "+errors.join(", "));

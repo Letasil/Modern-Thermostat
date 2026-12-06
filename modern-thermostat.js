@@ -2166,13 +2166,7 @@ _windowOpenValue(value){
  if(["on","open","opened","opening","closing","true","1"].includes(normalized))return true;
  if(["off","closed","close","false","0"].includes(normalized))return false;return null;
 }
-_windowContactIds(){
- const configured=this._config?.window_entities;
- const ids=Array.isArray(configured)?[...configured]:[];
- const legacy=this._config?.window_entity;
- if(typeof legacy==="string")ids.push(legacy);
- return [...new Set(ids.map(id=>typeof id==="string"?id.trim():"").filter(Boolean))];
-}
+_windowContactIds(){return windowContactIds(this._config);}
 _getWindowOpenState(){
  const states=this.hass?.states??{};
  const configuredIds=this._windowContactIds();
@@ -3122,20 +3116,29 @@ t([mt()],Lt.prototype,"_activePanel",void 0),
 t([mt()],Lt.prototype,"_graphVisible",void 0),
 Lt=t([ct("modern-thermostat")],Lt);
 
+function windowContactIds(config){
+ const configured=config?.window_entities;
+ const ids=Array.isArray(configured)?[...configured]:[];
+ const legacy=config?.window_entity;
+ if(typeof legacy==="string")ids.push(legacy);
+ return [...new Set(ids.map(id=>typeof id==="string"?id.trim():"").filter(Boolean))];
+}
+
 let Rt=class extends nt{
   constructor(){super();this._localizer=new At(undefined,()=>this.requestUpdate());}
   _refreshEditorLocalizer(){const lang=this.hass?.language;if(lang!==this._lastLanguage){this._localizer.update(this.hass);this._lastLanguage=lang;}return this._localizer;}
   setConfig(t){
+    const previous=this._editorWindowContacts();
+    const entity=this._config?.entity;
     this._config={...t};
-    this._pendingWindowContactRow=false;
+    if(entity!==t.entity||JSON.stringify(previous)!==JSON.stringify(this._editorWindowContacts()))this._pendingWindowContactRow=false;
   }
   _editorWindowContacts(){
-    const configured=Array.isArray(this._config?.window_entities)?this._config.window_entities:[];
-    const contacts=[...new Set(configured.filter(value=>typeof value==="string").map(value=>value.trim()).filter(Boolean))];
-    const legacy=this._config?.window_entity;
-    if(typeof legacy==="string"&&legacy.trim()&&!contacts.includes(legacy.trim()))contacts.push(legacy.trim());
-    if(this._pendingWindowContactRow)contacts.push("");
-    if(!contacts.length)contacts.push("");
+    return windowContactIds(this._config);
+  }
+  _windowContactRows(){
+    const contacts=this._editorWindowContacts();
+    if(!contacts.length||this._pendingWindowContactRow)contacts.push("");
     return contacts;
   }
   _commitWindowContacts(contacts){
@@ -3150,19 +3153,19 @@ let Rt=class extends nt{
     this.requestUpdate();
   }
   _changeWindowContact(index,value){
-    const contacts=this._editorWindowContacts();
+    const contacts=this._windowContactRows();
     contacts[index]=value;
     this._commitWindowContacts(contacts);
   }
   _removeWindowContact(index){
-    const contacts=this._editorWindowContacts();
+    const contacts=this._windowContactRows();
     contacts.splice(index,1);
     this._commitWindowContacts(contacts);
   }
 
   render(){
     if(!this._config)return B;
-    const t=this._config,l=this._refreshEditorLocalizer(),contacts=this._editorWindowContacts();
+    const t=this._config,l=this._refreshEditorLocalizer(),contacts=this._windowContactRows();
     return I`
       <div class="editor">
         <details class="editor-group" open>
@@ -3190,7 +3193,7 @@ let Rt=class extends nt{
                 ${contact||contacts.length>1?I`<button class="window-contact-remove" type="button" aria-label=${l.ui("editor_window_remove")} title=${l.ui("editor_window_remove")} @click=${()=>this._removeWindowContact(index)}><ha-icon icon="mdi:close"></ha-icon></button>`:B}
               </div>
             `)}
-            <button class="window-contact-add" type="button" ?disabled=${this._pendingWindowContactRow} @click=${()=>this._addWindowContact()}><ha-icon icon="mdi:plus"></ha-icon><span>${l.ui("editor_window_add")}</span></button>
+            <button class="window-contact-add" type="button" ?disabled=${contacts.includes("")} @click=${()=>this._addWindowContact()}><ha-icon icon="mdi:plus"></ha-icon><span>${l.ui("editor_window_add")}</span></button>
           </div>
         </details>
         <details class="editor-group" open>
