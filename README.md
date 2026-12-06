@@ -109,7 +109,9 @@ type: custom:modern-thermostat
     show_valve_position: false
     show_battery_warning: false
     battery_warning_level: 25
-    window_entity: binary_sensor.xxxxxx
+    window_entities:
+      - binary_sensor.bathroom_window
+      - binary_sensor.bathroom_skylight
     compact: false
     show_graph: true
     graph_entity: sensor.xxxxxx
@@ -154,7 +156,8 @@ The graphical editor groups settings under **Thermostat**, **Sensors**, **Displa
 | `graph_entity` | string | — | Temperature sensor; the built-in trend appears when its value is available |
 | `hours_to_show` | number | `24` | Trend time range |
 | `graph_line_width` | number | `2` | Temperature trend line width |
-| `window_entity` | string | — | Optional binary window contact |
+| `window_entities` | list | — | Select one or more binary contacts in the sensor section. Any open contact indicates an open window. Automatic restoration waits until every contact reports closed. |
+| `window_entity` | string | — | Existing single-contact configurations remain supported. |
 | `window_auto_off` | boolean | `false` | Turn off while the configured window contact is open, only when the climate entity reports off/turn_off support |
 | `window_open_delay_seconds` | number | `60` | Delay before turning off, from 0 to 3600 seconds |
 | `window_close_delay_seconds` | number | `180` | Delay before restoring the previous HVAC mode, from 0 to 3600 seconds |
