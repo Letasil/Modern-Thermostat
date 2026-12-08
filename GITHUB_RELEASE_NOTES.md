@@ -1,4 +1,3 @@
-# modern-thermostat V2.6.3
+# Modern Thermostat v2.7.0
 
-- Configure multiple window contacts. The automation turns the thermostat off after any selected contact opens and restores the previous HVAC mode only after all selected contacts report closed.
-- Keep existing single-contact `window_entity` configurations compatible.
+- The existing temperature trend now overlays the recorded thermostat setpoint as a dashed yellow step line, with separate bounds for heat/cool targets and colors for light and dark themes.

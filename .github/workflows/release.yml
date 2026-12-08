@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version without the v prefix (for example 2.6.3)"
+        description: "Release version without the v prefix (for example 2.7.0)"
         required: true
-        default: "2.6.3"
+        default: "2.7.0"
 jobs:
   release:
     if: github.event_name != 'push' || startsWith(github.event.head_commit.message, '[release] ')

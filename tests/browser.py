@@ -18,7 +18,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
 
 root = Path(__file__).resolve().parents[1]
-with HTTPServer(("127.0.0.1", 0), partial(DashboardHandler, directory=root)) as server, tempfile.TemporaryDirectory() as profile:
+with HTTPServer(("127.0.0.1", 0), partial(DashboardHandler, directory=root)) as server, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
     server.timeout = 1
     server.result = ""
     url = f"http://127.0.0.1:{server.server_port}/tests/dashboard.html?report"
