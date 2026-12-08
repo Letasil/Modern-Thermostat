@@ -1,3 +1,3 @@
-# Modern Thermostat v2.7.0
+# Modern Thermostat v2.7.1
 
-- The existing temperature trend now overlays the recorded thermostat setpoint as a dashed yellow step line, with separate bounds for heat/cool targets and colors for light and dark themes.
+- Reduce the setpoint trend line from 2 px to 1 px in both light and dark themes.

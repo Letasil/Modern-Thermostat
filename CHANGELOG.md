@@ -5,6 +5,10 @@ All notable changes to **Modern Thermostat Card** are documented here.
 Format: `major.minor.patch` — [Semantic Versioning](https://semver.org/)
 
 ---
+## 2.7.1
+
+- Reduce the setpoint trend line from 2 px to 1 px in both light and dark themes.
+
 ## 2.7.0
 
 - The existing temperature trend now overlays the recorded thermostat setpoint as a dashed yellow step line, with separate bounds for heat/cool targets and colors for light and dark themes.
