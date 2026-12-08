@@ -180,12 +180,32 @@ async function run() {
   g.card.hass={...g.card.hass, states:{...g.card.hass.states,"sensor.test_graph":{
     entity_id:"sensor.test_graph",state:"20",attributes:{unit_of_measurement:"°C"}}},
     callWS:async msg=>{requests.push(msg);return {"sensor.test_graph":[{s:"19",lu:stamp}],
-      [g.id]:[{s:"heat",lu:stamp,a:{temperature:21}}]};}};
+      [g.id]:[{s:"heat",lu:stamp-86400,a:{temperature:18}},
+        {s:"heat",lu:stamp-3600,a:{temperature:23}},{s:"heat",lu:stamp,a:{temperature:21}}]};}};
   await g.card.updateComplete;
   await g.click("button:has([icon='mdi:chart-line'])");
   await pause(50);
   check(!!g.root().querySelector(".mt-chart-svg") && requests.some(m=>m.entity_ids.includes(g.id)),
     "Trend opens with sensor and setpoint histories");
+  const targetPath=()=>g.root().querySelector(".mt-chart-setpoint");
+  check(requests.at(-1).minimal_response===false,"Request full climate attributes for setpoint-only changes");
+  const path=targetPath().getAttribute("d");
+  check(/^M2\.00 /.test(path)&&path.endsWith("H798.00")&&(path.match(/ V/g)||[]).length===2,"Recorded setpoint holds until each change");
+  check(targetPath().getBBox().y>=99 && targetPath().getBBox().y+targetPath().getBBox().height<=178,"Targets outside measured range remain visible");
+  function luminance(channels){
+    const linear=channels.map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);
+    return linear[0]*0.2126+linear[1]*0.7152+linear[2]*0.0722;
+  }
+  for(const dark of [false,true]){
+    const bg=dark?"rgb(28, 28, 28)":"rgb(250, 250, 250)";
+    g.card.style.setProperty("--card-background-color",bg);
+    g.card.hass={...g.card.hass,themes:{darkMode:dark}};
+    await g.card.updateComplete;
+    const style=getComputedStyle(targetPath()),background=getComputedStyle(g.root().querySelector(".mt-chart-frame")).backgroundColor;
+    check(style.stroke===(dark?"rgb(255, 230, 138)":"rgb(150, 113, 0)"),"Theme selects intended yellow, dark="+dark);
+    const values=[style.stroke,background].map(c=>luminance(c.match(/\d+/g).map(Number))).sort((a,b)=>a-b);
+    check((values[1]+0.05)/(values[0]+0.05)>=3,"Setpoint has graphical contrast on rendered chart, dark="+dark);
+  }
   for(const width of [320,480,700]){
     g.card.style.cssText="display:block;width:"+width+"px";
     const svg=g.root().querySelector(".mt-chart-svg"),bounds=svg.getBoundingClientRect();
@@ -199,6 +219,18 @@ async function run() {
     check(Math.abs(left.width-right.width)<1 && left.height===right.height && right.width>110 &&
       left.left>=bounds.left && right.right<=bounds.right+1,"Tooltip geometry at both edges, width "+width);
   }
+  const range=[{s:"heat_cool",lu:stamp-3600,a:{target_temp_low:18,target_temp_high:24}},
+    {s:"unavailable",lu:stamp-1800,a:{}},{s:"heat_cool",lu:stamp,a:{target_temp_low:19,target_temp_high:23}}];
+  g.card._graphHistory={...g.card._graphHistory,setpoint:range};
+  const rangeState={...g.card.hass.states[g.id],state:"heat_cool",attributes:{target_temp_low:19,target_temp_high:23}};
+  g.card.hass={...g.card.hass,states:{...g.card.hass.states,[g.id]:rangeState}};
+  await g.card.updateComplete;
+  const boundsLines=[...g.root().querySelectorAll(".mt-chart-setpoint")];
+  check(boundsLines.length===2&&boundsLines.every(p=>(p.getAttribute("d").match(/M/g)||[]).length===2),"Dual bounds resume after a gap without drawing across it");
+  g.card._graphHistory={...g.card._graphHistory,setpoint:[]};
+  g.card.hass={...g.card.hass,states:{...g.card.hass.states,[g.id]:{...rangeState,attributes:{}}}};
+  await g.card.updateComplete;
+  check(!targetPath()&&g.root().querySelector(".mt-chart-line"),"No target data leaves only the measured temperature");
   await g.click("button:has([icon='mdi:chart-line'])");
   check(!g.root().querySelector(".mt-chart-svg"),"Trend closes");
   let detail;

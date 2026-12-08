@@ -171,3 +171,5 @@ The card uses Home Assistant climate entities and their available attributes. Se
 The repository includes a manually started GitHub Actions workflow. It creates a draft release and a HACS-ready ZIP containing the card and all translations. Review the draft before publishing it.
 
 See [CHANGELOG.md](CHANGELOG.md) and [GITHUB_RELEASE_NOTES.md](GITHUB_RELEASE_NOTES.md) for the version history and release details.
+
+The temperature trend overlays the recorded thermostat setpoint as a dashed yellow step line. In heat/cool mode both target bounds are shown when available.

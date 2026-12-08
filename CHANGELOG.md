@@ -5,6 +5,10 @@ All notable changes to **Modern Thermostat Card** are documented here.
 Format: `major.minor.patch` — [Semantic Versioning](https://semver.org/)
 
 ---
+## 2.7.0
+
+- The existing temperature trend now overlays the recorded thermostat setpoint as a dashed yellow step line, with separate bounds for heat/cool targets and colors for light and dark themes.
+
 ## 2.6.3
 
 - Configure multiple window contacts. The automation turns the thermostat off after any selected contact opens and restores the previous HVAC mode only after all selected contacts report closed.
