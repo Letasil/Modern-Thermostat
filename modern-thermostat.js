@@ -2957,7 +2957,7 @@ _renderGraph(hours,climate,localizer){
  if(climateEntity)samples.push({...climateEntity,lu:Number.isFinite(stateTime(climateEntity))?stateTime(climateEntity):end});
  const timed=samples.map(item=>({item,time:stateTime(item)}))
    .filter(({time})=>Number.isFinite(time)&&time<=end).sort((a,b)=>a.time-b.time);
- const climateUnit=this.hass?.config?.unit_system?.temperature??climate.unit;
+ const climateUnit=climateEntity?.attributes?.temperature_unit??this.hass?.config?.unit_system?.temperature??climate.unit;
  const inChartUnit=value=>climateUnit==="°F"&&rawUnit==="°C"?(value-32)*5/9:
    climateUnit==="°C"&&rawUnit==="°F"?value*9/5+32:value;
  for(const {item,time} of timed){

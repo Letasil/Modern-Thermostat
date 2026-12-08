@@ -219,6 +219,7 @@ async function run() {
     check(Math.abs(left.width-right.width)<1 && left.height===right.height && right.width>110 &&
       left.left>=bounds.left && right.right<=bounds.right+1,"Tooltip geometry at both edges, width "+width);
   }
+  const originalHass=g.card.hass, originalHistory=g.card._graphHistory;
   const range=[{s:"heat_cool",lu:stamp-3600,a:{target_temp_low:18,target_temp_high:24}},
     {s:"unavailable",lu:stamp-1800,a:{}},{s:"heat_cool",lu:stamp,a:{target_temp_low:19,target_temp_high:23}}];
   g.card._graphHistory={...g.card._graphHistory,setpoint:range};
@@ -227,12 +228,19 @@ async function run() {
   await g.card.updateComplete;
   const boundsLines=[...g.root().querySelectorAll(".mt-chart-setpoint")];
   check(boundsLines.length===2&&boundsLines.every(p=>(p.getAttribute("d").match(/M/g)||[]).length===2),"Dual bounds resume after a gap without drawing across it");
+  g.card._graphHistory={...g.card._graphHistory,setpoint:[{s:"heat",lu:stamp-86400,a:{temperature:68}}]};
+  g.card.hass={...g.card.hass,states:{...g.card.hass.states,[g.id]:{...rangeState,state:"heat",attributes:{temperature:68,temperature_unit:"°F"}}}};
+  await g.card.updateComplete;
+  const chart=g.root().querySelector(".mt-chart-svg"),rect=chart.getBoundingClientRect();
+  chart.dispatchEvent(new PointerEvent("pointermove",{clientX:rect.right-1,clientY:rect.top+100}));
+  check(/Setpoint: 20(?:[.,]0)?\s*°C/.test(g.root().querySelector(".mt-chart-tooltip").textContent),"Setpoints use the measured series temperature unit");
   g.card._graphHistory={...g.card._graphHistory,setpoint:[]};
   g.card.hass={...g.card.hass,states:{...g.card.hass.states,[g.id]:{...rangeState,attributes:{}}}};
   await g.card.updateComplete;
   check(!targetPath()&&g.root().querySelector(".mt-chart-line"),"No target data leaves only the measured temperature");
   await g.click("button:has([icon='mdi:chart-line'])");
   check(!g.root().querySelector(".mt-chart-svg"),"Trend closes");
+  g.card.hass=originalHass;g.card._graphHistory=originalHistory;await g.card.updateComplete;
   let detail;
   g.card.addEventListener("hass-more-info",event=>{detail=event.detail;});
   const header=g.root().querySelector(".mt-header");
