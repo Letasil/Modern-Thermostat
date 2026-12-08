@@ -202,6 +202,7 @@ async function run() {
     g.card.hass={...g.card.hass,themes:{darkMode:dark}};
     await g.card.updateComplete;
     const style=getComputedStyle(targetPath()),background=getComputedStyle(g.root().querySelector(".mt-chart-frame")).backgroundColor;
+    check(style.strokeWidth==="1px","Setpoint stroke is one pixel, dark="+dark);
     check(style.stroke===(dark?"rgb(255, 230, 138)":"rgb(150, 113, 0)"),"Theme selects intended yellow, dark="+dark);
     const values=[style.stroke,background].map(c=>luminance(c.match(/\d+/g).map(Number))).sort((a,b)=>a-b);
     check((values[1]+0.05)/(values[0]+0.05)>=3,"Setpoint has graphical contrast on rendered chart, dark="+dark);
