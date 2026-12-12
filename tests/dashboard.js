@@ -317,6 +317,18 @@ async function run() {
   finish();await pause(380);
   check(sent.join(",")==="24.5,23.5","Final edit follows the first outstanding request in order");
   finish();slow.card.remove();
+  const silent=fixture();
+  await silent.update("heat",22);
+  await silent.click("button[data-history-entity]");
+  const silentStart=calls.length;
+  await silent.click(".mt-adj-btn:last-child");
+  await pause(8600);
+  check(calls.length===silentStart+2&&!silent.card._targetEdit&&parseFloat(silent.target())===22,
+    "A thermostat that never confirms receives at most two writes and shows its reported setpoint");
+  await silent.click(".mt-adj-btn");
+  silent.card.setConfig({...silent.config,entity:"climate.replacement"});
+  await pause(380);
+  check(calls.length===silentStart+2,"Reassigning the card cancels queued writes to either entity");
   check(errors.length===0,"No browser errors: "+errors.join(", "));
 }
 try {
