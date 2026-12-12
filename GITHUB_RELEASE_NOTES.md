@@ -1,3 +1,3 @@
-# Modern Thermostat v2.7.1
+# Modern Thermostat v2.7.2
 
-- Reduce the setpoint trend line from 2 px to 1 px in both light and dark themes.
+- Rapid temperature adjustments now send the final setpoint after a short pause and verify the reported target. Delayed echoes of earlier clicks no longer reset the adjustment.
