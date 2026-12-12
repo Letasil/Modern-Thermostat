@@ -141,6 +141,7 @@ async function run() {
   await dual.click(".mt-dual-btn");
   await pause(380);
   check(calls.at(-1).entity_id===dual.id && calls.at(-1).target_temp_low===17.5 && calls.at(-1).target_temp_high===24,"Dual setpoint preserves opposite bound");
+  await dual.update("heat_cool",null,"off",{hvac_modes:["heat_cool"],target_temp_low:17.5,target_temp_high:24});
   const late=fixture({window_auto_off:true});
   const beforeLate=calls.length;
   await late.update("heat",21,"on");
