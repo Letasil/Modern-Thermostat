@@ -74,10 +74,12 @@ async function run() {
   await r.update("heat",21);
   await r.click("button[data-history-entity]");
   await r.click(".mt-adj-btn:last-child");
+  await pause(380);
   check(calls.length===1 && calls[0].temperature===21.5 && calls[0].entity_id===r.id,"Explicit plus targets one room");
   await r.update("heat",18);
   check(parseFloat(r.target())===18,"New schedule supersedes pending adjustment");
   await r.click(".mt-adj-btn");
+  await pause(380);
   check(calls.at(-1).temperature===17.5,"Minus uses updated schedule");
   await r.update("heat",4);
   check(r.root().querySelector(".mt-adj-btn").disabled,"Lower boundary");
@@ -137,7 +139,9 @@ async function run() {
   await dual.update("heat_cool",null,"off",{hvac_modes:["heat_cool"],target_temp_low:18,target_temp_high:24});
   await dual.click("button[data-history-entity]");
   await dual.click(".mt-dual-btn");
+  await pause(380);
   check(calls.at(-1).entity_id===dual.id && calls.at(-1).target_temp_low===17.5 && calls.at(-1).target_temp_high===24,"Dual setpoint preserves opposite bound");
+  await dual.update("heat_cool",null,"off",{hvac_modes:["heat_cool"],target_temp_low:17.5,target_temp_high:24});
   const late=fixture({window_auto_off:true});
   const beforeLate=calls.length;
   await late.update("heat",21,"on");
@@ -273,6 +277,59 @@ async function run() {
   check(saved.window_entities.length===2 && saved.window_entities[0]===dual.contact && !saved.window_entity,"Both contact IDs survive config round trip");
   editor.shadowRoot.querySelectorAll(".window-contact-remove")[1].click();await editor.updateComplete;
   check(!editor._config.window_entities.includes("binary_sensor.window_added"),"Editor removes an additional contact");
+  const burst=fixture();
+  await burst.update("heat",28);
+  await burst.click("button[data-history-entity]");
+  const begin=calls.length;
+  for(let click=1;click<=14;click++){
+    await burst.click(".mt-adj-btn");
+    if(click===8)await burst.update("heat",26);
+    if(click===12)await burst.update("heat",28);
+    check(parseFloat(burst.target())===28-click*0.5,"Minus follows click "+click+" despite delayed HA values");
+  }
+  await pause(380);
+  check(calls.length===begin+1&&calls.at(-1).temperature===21,"Burst sends only 21 degrees");
+  await burst.update("heat",21);
+  await burst.update("heat",27.5);
+  check(parseFloat(burst.target())===21,"Late intermediate echo after confirmation keeps the final target");
+  await pause(4100);
+  check(calls.length===begin+2&&calls.at(-1).temperature===21,"Unconfirmed final setpoint is retried once");
+  await burst.update("heat",21);
+  await pause(4100);
+  check(calls.length===begin+2&&!burst.card._targetEdit&&parseFloat(burst.target())===21,"Confirmed target settles without another write");
+  await burst.update("heat",19);
+  check(parseFloat(burst.target())===19,"Subsequent external schedule is displayed");
+  await burst.click(".mt-adj-btn:last-child");
+  await burst.update("heat",19,"on");
+  await pause(380);
+  check(calls.length===begin+2,"Window opening cancels queued write");
+  const slow=fixture();
+  await slow.update("heat",25);
+  await slow.click("button[data-history-entity]");
+  let finish;
+  const sent=[];
+  slow.card.hass.callService=(_domain,_service,data)=>{
+    sent.push(data.temperature);
+    return new Promise(resolve=>{finish=resolve;});
+  };
+  await slow.click(".mt-adj-btn");await pause(380);
+  await slow.click(".mt-adj-btn");await slow.click(".mt-adj-btn");await pause(380);
+  check(sent.length===1&&parseFloat(slow.target())===23.5,"Further clicks stay responsive during an outstanding write");
+  finish();await pause(380);
+  check(sent.join(",")==="24.5,23.5","Final edit follows the first outstanding request in order");
+  finish();slow.card.remove();
+  const silent=fixture();
+  await silent.update("heat",22);
+  await silent.click("button[data-history-entity]");
+  const silentStart=calls.length;
+  await silent.click(".mt-adj-btn:last-child");
+  await pause(8600);
+  check(calls.length===silentStart+2&&!silent.card._targetEdit&&parseFloat(silent.target())===22,
+    "A thermostat that never confirms receives at most two writes and shows its reported setpoint");
+  await silent.click(".mt-adj-btn");
+  silent.card.setConfig({...silent.config,entity:"climate.replacement"});
+  await pause(380);
+  check(calls.length===silentStart+2,"Reassigning the card cancels queued writes to either entity");
   check(errors.length===0,"No browser errors: "+errors.join(", "));
 }
 try {
