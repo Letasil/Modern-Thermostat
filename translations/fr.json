@@ -38,6 +38,15 @@
     "sabotage": "Alerte de manipulation"
   },
   "ui": {
+    "window_save": "Enregistrer dans Home Assistant",
+    "window_remove": "Supprimer de Home Assistant",
+    "window_saved": "Enregistré · Catégorie Modern Thermostat",
+    "window_removed": "Automatisation supprimée.",
+    "window_error": "Vérifiez les droits administrateur, l’assistant et l’automatisation.",
+    "window_busy": "Fermez toutes les fenêtres et attendez la reprise.",
+    "window_server_help": "Enregistrez en tant qu’administrateur après chaque modification, puis enregistrez la carte. Home Assistant fonctionne même si le tableau de bord est fermé.",
+    "window_category": "Catégorie",
+
     "minute_unit": "min",
     "time": "Heure",
     "no_history": "Aucun historique disponible",

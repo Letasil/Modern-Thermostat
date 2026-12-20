@@ -1,7 +1,7 @@
 name: Validate
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/native-window']
   workflow_dispatch:
 jobs:
   validate:
@@ -39,6 +39,8 @@ jobs:
           if not root_translations or root_translations != dist_translations or embedded != root_translations:
               raise SystemExit("Root and dist translations are missing or differ")
           PY
+      - name: Exercise packaged thermostat and editor
+        run: python3 tests/browser.py
       - name: HACS validation
         uses: hacs/action@main
         with:

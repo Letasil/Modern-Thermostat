@@ -38,6 +38,15 @@
     "sabotage": "Sabotagealarm"
   },
   "ui": {
+    "window_save": "Fensterautomatik in Home Assistant speichern",
+    "window_remove": "Fensterautomatik aus Home Assistant entfernen",
+    "window_saved": "Gespeichert · Kategorie Modern Thermostat",
+    "window_removed": "Automation entfernt.",
+    "window_error": "Speichern fehlgeschlagen. Prüfe Administratorrechte, Helfer und Automation.",
+    "window_busy": "Aktive Fensterpause. Schließe alle Fenster und warte auf die Wiederherstellung.",
+    "window_server_help": "Einmal als Administrator speichern, auch nach Änderungen. Home Assistant übernimmt die Steuerung ohne geöffnetes Dashboard. Anschließend die Karte speichern.",
+    "window_category": "Kategorie",
+
     "minute_unit": "Min.",
     "time": "Zeit",
     "no_history": "Keine Verlaufsdaten verfügbar",

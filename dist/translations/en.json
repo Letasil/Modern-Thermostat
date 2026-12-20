@@ -38,6 +38,15 @@
     "sabotage": "Tamper alert"
   },
   "ui": {
+    "window_save": "Save window automation to Home Assistant",
+    "window_remove": "Remove window automation from Home Assistant",
+    "window_saved": "Saved · Modern Thermostat category",
+    "window_removed": "Automation removed.",
+    "window_error": "Save failed. Check administrator rights, helper and automation.",
+    "window_busy": "Window pause active. Close all windows and wait for restoration.",
+    "window_server_help": "Save once as an administrator and again after changes. Home Assistant runs the automation even with the dashboard closed. Then save the card.",
+    "window_category": "Category",
+
     "minute_unit": "min",
     "time": "Time",
     "no_history": "No history available",

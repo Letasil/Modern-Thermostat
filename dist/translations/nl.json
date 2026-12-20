@@ -38,6 +38,15 @@
     "sabotage": "Sabotagemelding"
   },
   "ui": {
+    "window_save": "Opslaan in Home Assistant",
+    "window_remove": "Verwijderen uit Home Assistant",
+    "window_saved": "Opgeslagen · Categorie Modern Thermostat",
+    "window_removed": "Automatisering verwijderd.",
+    "window_error": "Controleer de beheerdersrechten, helper en automatisering.",
+    "window_busy": "Sluit alle ramen en wacht op herstel.",
+    "window_server_help": "Sla na iedere wijziging als beheerder op en sla daarna de kaart op. Home Assistant werkt ook met een gesloten dashboard.",
+    "window_category": "Categorie",
+
     "minute_unit": "min",
     "time": "Tijd",
     "no_history": "Geen historische gegevens beschikbaar",

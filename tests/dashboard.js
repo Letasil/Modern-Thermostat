@@ -277,6 +277,67 @@ async function run() {
   check(saved.window_entities.length===2 && saved.window_entities[0]===dual.contact && !saved.window_entity,"Both contact IDs survive config round trip");
   editor.shadowRoot.querySelectorAll(".window-contact-remove")[1].click();await editor.updateComplete;
   check(!editor._config.window_entities.includes("binary_sensor.window_added"),"Editor removes an additional contact");
+  // Existing browser installations keep working until the first server save.
+  // Once provisioned, neither another tab nor an old card config may send HVAC calls.
+  const native=fixture({window_auto_off:true,window_server:true});
+  const nativeStart=calls.length;
+  await native.update("heat",21,"on");
+  await native.update("off",4,"off");
+  check(calls.length===nativeStart,"A server-managed thermostat has no browser timers");
+  const shared=fixture({window_auto_off:true});
+  const sharedId="mt_window_"+shared.id.slice(8);
+  await shared.update("heat",21,"off");
+  shared.card.hass={...shared.card.hass,states:{...shared.card.hass.states,
+    [shared.contact]:{state:"on",attributes:{}},
+    "automation.existing":{entity_id:"automation.existing",state:"on",attributes:{id:sharedId}}}};
+  await shared.card.updateComplete;
+  await pause(40);
+  check(calls.length===nativeStart,"An existing native automation suppresses legacy browser actions");
+  const admin=await native.card.constructor.getConfigElement();
+  let policy, helper, category, registered, posted=0;
+  const key="mt_window_"+native.id.slice(8);
+  const api={...native.card.hass,user:{is_admin:true},callWS:async data=>{
+    switch(data.type){
+      case "input_select/list":return helper?[helper]:[];
+      case "input_select/create":helper={id:data.name,name:data.name,options:data.options};
+        api.states["input_select."+key]={state:"idle",attributes:{options:data.options}};return helper;
+      case "config/category_registry/list":return category?[category]:[];
+      case "config/category_registry/create":return category={name:data.name,category_id:"heat"};
+      case "config/entity_registry/list":return [{entity_id:"automation.test",unique_id:key,platform:"automation"}];
+      case "config/entity_registry/update":registered=data;return data;
+      case "config/entity_registry/get":return data.entity_id==="automation.test"?registered:{platform:"input_select",unique_id:key};
+      default:throw Error(data.type);
+    }
+  },callApi:async(method,path,body)=>{
+    if(method==="GET"){if(!policy)throw {status_code:404};return structuredClone(policy);}
+    if(method==="POST"){posted++;policy=structuredClone(body);}
+    if(method==="DELETE")policy=null;
+  }};
+  admin.hass=api;
+  admin.setConfig({entity:native.id,window_entity:native.contact,window_auto_off:true,window_open_delay:2,window_close_delay:3,custom:"keep"});
+  document.body.append(admin);
+  await admin.updateComplete;
+  const applyNative=async()=>{
+    admin.shadowRoot.querySelector(".mt-server-save").click();
+    for(let i=0;i<100&&admin._savingWindow;i++)await pause(10);
+    await admin.updateComplete;
+  };
+  await applyNative();
+  check(policy?.variables.mt_window_settings.open===120 && policy.variables.mt_window_settings.close===180,"Legacy minutes converted to seconds");
+  check(admin._config.window_server && admin._config.custom==="keep","Server flag preserves unrelated options");
+  check(category.name==="Modern Thermostat" && registered.categories.automation==="heat","Category assigned by editor");
+  await applyNative();
+  check(posted===1,"Repeat save reuses automation and helper");
+  admin._set("window_close_delay_seconds",45);
+  await admin.updateComplete;await applyNative();
+  check(posted===2 && policy.variables.mt_window_settings.close===45,"Update existing native configuration");
+  admin._set("window_auto_off",false);
+  await admin.updateComplete;await applyNative();
+  check(!policy && helper,"Disable removes owned automation without deleting helper");
+  admin.hass={...api,user:{is_admin:false}};
+  await admin.updateComplete;
+  check(!admin.shadowRoot.querySelector(".mt-server-save"),"Only admins can provision automations");
+  admin.remove();shared.card.remove();native.card.remove();
   const burst=fixture();
   await burst.update("heat",28);
   await burst.click("button[data-history-entity]");

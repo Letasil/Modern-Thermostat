@@ -38,6 +38,15 @@
     "sabotage": "تنبيه عبث"
   },
   "ui": {
+    "window_save": "حفظ في Home Assistant",
+    "window_remove": "إزالة من Home Assistant",
+    "window_saved": "تم الحفظ · فئة Modern Thermostat",
+    "window_removed": "تمت إزالة الأتمتة.",
+    "window_error": "تحقق من صلاحيات المسؤول والمساعد والأتمتة.",
+    "window_busy": "أغلق جميع النوافذ وانتظر استعادة الوضع.",
+    "window_server_help": "احفظ بصلاحيات المسؤول بعد كل تعديل ثم احفظ البطاقة. يعمل Home Assistant حتى عند إغلاق لوحة التحكم.",
+    "window_category": "الفئة",
+
     "minute_unit": "د",
     "time": "الوقت",
     "no_history": "لا تتوفر بيانات سجل",

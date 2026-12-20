@@ -38,6 +38,15 @@
     "sabotage": "Alerta de manipulación"
   },
   "ui": {
+    "window_save": "Guardar en Home Assistant",
+    "window_remove": "Eliminar de Home Assistant",
+    "window_saved": "Guardado · Categoría Modern Thermostat",
+    "window_removed": "Automatización eliminada.",
+    "window_error": "Comprueba los permisos de administrador, el ayudante y la automatización.",
+    "window_busy": "Cierra todas las ventanas y espera la reanudación.",
+    "window_server_help": "Guarda como administrador tras cada cambio y luego guarda la tarjeta. Home Assistant funciona con el panel cerrado.",
+    "window_category": "Categoría",
+
     "minute_unit": "min",
     "time": "Hora",
     "no_history": "No hay datos históricos disponibles",

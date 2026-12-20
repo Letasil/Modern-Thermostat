@@ -38,6 +38,15 @@
     "sabotage": "Kurcalama alarmı"
   },
   "ui": {
+    "window_save": "Home Assistant’a kaydet",
+    "window_remove": "Home Assistant’tan kaldır",
+    "window_saved": "Kaydedildi · Modern Thermostat kategorisi",
+    "window_removed": "Otomasyon kaldırıldı.",
+    "window_error": "Yönetici izinlerini, yardımcıyı ve otomasyonu kontrol edin.",
+    "window_busy": "Tüm pencereleri kapatıp geri yüklemeyi bekleyin.",
+    "window_server_help": "Her değişiklikten sonra yönetici olarak kaydedin, ardından kartı kaydedin. Home Assistant panel kapalıyken de çalışır.",
+    "window_category": "Kategori",
+
     "minute_unit": "dk",
     "time": "Saat",
     "no_history": "Geçmiş verisi yok",

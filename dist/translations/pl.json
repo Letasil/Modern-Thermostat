@@ -38,6 +38,15 @@
     "sabotage": "Alarm sabotażowy"
   },
   "ui": {
+    "window_save": "Zapisz w Home Assistant",
+    "window_remove": "Usuń z Home Assistant",
+    "window_saved": "Zapisano · Kategoria Modern Thermostat",
+    "window_removed": "Usunięto automatyzację.",
+    "window_error": "Sprawdź uprawnienia administratora, pomocnika i automatyzację.",
+    "window_busy": "Zamknij wszystkie okna i poczekaj na przywrócenie.",
+    "window_server_help": "Po każdej zmianie zapisz jako administrator, a następnie zapisz kartę. Home Assistant działa również przy zamkniętym panelu.",
+    "window_category": "Kategoria",
+
     "minute_unit": "min",
     "time": "Czas",
     "no_history": "Brak dostępnych danych historycznych",

@@ -38,6 +38,15 @@
     "sabotage": "Тревога: вмешательство"
   },
   "ui": {
+    "window_save": "Сохранить в Home Assistant",
+    "window_remove": "Удалить из Home Assistant",
+    "window_saved": "Сохранено · Категория Modern Thermostat",
+    "window_removed": "Автоматизация удалена.",
+    "window_error": "Проверьте права администратора, помощник и автоматизацию.",
+    "window_busy": "Закройте все окна и дождитесь восстановления.",
+    "window_server_help": "После изменений сохраните от имени администратора, затем сохраните карточку. Home Assistant работает и при закрытой панели.",
+    "window_category": "Категория",
+
     "minute_unit": "мин",
     "time": "Время",
     "no_history": "История недоступна",

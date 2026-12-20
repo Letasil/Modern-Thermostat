@@ -14,12 +14,28 @@ Modern Thermostat is a responsive Lovelace card for Home Assistant by [SmartSphe
 - Available valve position, Pi heat demand, and battery percentage are shown automatically
 - Built-in temperature trend toggled by a button when a configured trend sensor has a usable value; it joins the thermostat in one continuous card
 - Trend line with threshold colors, fading fill, extrema, times, setpoint history, and localized hover
-- Optional window-contact automation with independent open and close delays; disabled by default
+- Optional native Home Assistant window automation with independent delays, device feedback and recovery after restart
 - Setpoint buttons send explicit user adjustments. Dashboard loading, reconnecting, and HVAC or window changes use the target reported by Home Assistant.
 - Press and hold an individual reading to open its history. Holding the room name or icon opens the thermostat details.
 - Expandable, localized editor sections with wide stacked window delay sliders
 - German, English, Spanish, French, Dutch, Polish, Russian, Turkish, and Arabic translations
 - Home Assistant light and dark theme support
+
+## Native window automation
+
+**Upgrade from the browser timer.** Close all windows, allow any existing pause to finish and reload all dashboard clients. Open the card editor as a Home Assistant administrator. Select the window contacts, turn on automatic shutoff and set both delays. Under **Window automation**, press **Save window automation to Home Assistant**, wait for the category confirmation, then save the dashboard card. Repeat the server save after changing contacts or delays.
+
+<img src="assets/readme/window-automation.png" width="460" alt="German window automation editor with independent delays, category and save button">
+
+- The card creates one native automation per climate entity and assigns it to the **Modern Thermostat** automation category. It creates the category if necessary. Saving again updates the same automation. The last saved settings for that thermostat apply to every dashboard.
+- Home Assistant must support editing automations (normally `automation: !include automations.yaml`), categories and Input Select helpers. The helper `input_select.mt_window_<object_id>` records whether Modern Thermostat paused the device and which HVAC mode to restore. Do not edit or reuse this internal helper. It needs no initial value.
+- Any open contact starts the opening delay. With no explicit contact, the automation reads supported window attributes and entity references from the climate entity. Restoration waits for every contact to report closed. Unknown or unavailable contacts cannot cause a restart. Reopening cancels a pending restoration.
+- A thermostat already off before opening remains off. The automation restores only the operating mode. It never writes an old target temperature over a newer schedule. An externally selected active mode takes precedence when closing. Home Assistant cannot distinguish a second manual off command from a thermostat already off for ventilation.
+- Each command is checked against the reported operating state. Up to three attempts are made with 10-second confirmation windows. A periodic check retries outstanding work when idle, including after a temporary outage. The helper survives a normal restart. Delays start again after a restart or automation reload. A device must report a supported mode for restoration.
+- Existing cards retain their previous browser timer until you save the server automation. Once installed, the updated card suppresses local commands even if another dashboard has an old configuration. The server save is separate from dashboard edits. Loading a dashboard alone never creates or deletes automations.
+- To disable, close all windows, wait for the pause to finish, switch off the option, press **Remove window automation from Home Assistant**, then save the card. Do this before removing a card or changing its thermostat. The idle helper is retained. The editor refuses to overwrite a modified or foreign automation. If a separate script already handles the same window, use only one controller.
+
+[Window automation tests](tests/window-core.py) · [Test report](tests/README.md)
 
 ## UI previews
 
@@ -158,6 +174,7 @@ The graphical editor groups settings under **Thermostat**, **Sensors**, **Displa
 | `graph_line_width` | number | `2` | Temperature trend line width |
 | `window_entities` | list | — | Select one or more binary contacts in the sensor section. Any open contact indicates an open window. Automatic restoration waits until every contact reports closed. |
 | `window_entity` | string | — | Existing single-contact configurations remain supported. |
+| `window_server` | boolean | — | Managed by the editor. Suppresses the old browser timer. Setting this flag alone does not install an automation. |
 | `window_auto_off` | boolean | `false` | Turn off while the configured window contact is open, only when the climate entity reports off/turn_off support |
 | `window_open_delay_seconds` | number | `60` | Delay before turning off, from 0 to 3600 seconds |
 | `window_close_delay_seconds` | number | `180` | Delay before restoring the previous HVAC mode, from 0 to 3600 seconds |
@@ -168,7 +185,7 @@ The card uses Home Assistant climate entities and their available attributes. Se
 
 ## Release
 
-The repository includes a manually started GitHub Actions workflow. It creates a draft release and a HACS-ready ZIP containing the card and all translations. Review the draft before publishing it.
+The release workflow verifies the browser component and package before publishing a release commit. It also supports manual runs. It creates a draft release and a HACS-ready ZIP containing the card and all translations. Review the draft before publishing it.
 
 See [CHANGELOG.md](CHANGELOG.md) and [GITHUB_RELEASE_NOTES.md](GITHUB_RELEASE_NOTES.md) for the version history and release details.
 
