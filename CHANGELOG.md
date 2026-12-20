@@ -5,6 +5,14 @@ All notable changes to **Modern Thermostat Card** are documented here.
 Format: `major.minor.patch` — [Semantic Versioning](https://semver.org/)
 
 ---
+## 2.8.0
+
+- The thermostat can now pause and resume without an open dashboard. Home Assistant stores the previous HVAC mode, confirms device responses and retries interrupted commands.
+- One automation per thermostat is assigned to the **Modern Thermostat** category. The editor creates the category and a persistent helper when needed.
+- Existing contacts, delay settings and display options remain supported. An already switched-off thermostat stays off. Restoring the mode does not write a stale temperature over your schedule.
+
+- One-time migration in the editor is required. See the [activation instructions](README.md#native-window-automation).
+
 ## 2.7.2
 
 - Rapid temperature adjustments now send the final setpoint after a short pause and verify the reported target. Delayed echoes of earlier clicks no longer reset the adjustment.

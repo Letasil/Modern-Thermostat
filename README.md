@@ -23,7 +23,7 @@ Modern Thermostat is a responsive Lovelace card for Home Assistant by [SmartSphe
 
 ## Native window automation
 
-**Upgrade from the browser timer.** Close all windows, allow any existing pause to finish and reload all dashboard clients. Open the card editor as a Home Assistant administrator. Select the window contacts, turn on automatic shutoff and set both delays. Under **Window automation**, press **Save window automation to Home Assistant**, wait for the category confirmation, then save the dashboard card. Repeat the server save after changing contacts or delays.
+**New in 2.8.0 · Upgrade from the browser timer.** Close all windows, allow any existing pause to finish and reload all dashboard clients. Open the card editor as a Home Assistant administrator. Select the window contacts, turn on automatic shutoff and set both delays. Under **Window automation**, press **Save window automation to Home Assistant**, wait for the category confirmation, then save the dashboard card. Repeat the server save after changing contacts or delays.
 
 <img src="assets/readme/window-automation.png" width="460" alt="German window automation editor with independent delays, category and save button">
 
